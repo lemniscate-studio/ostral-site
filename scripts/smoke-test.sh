@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# Test de fumée du site déployé (spec §10.1 « Après déploiement » ; INFRA-01, INFRA-03, SEC-01, ERR-01).
+# Test de fumée du site déployé (spec §10.1 « Après déploiement » ; INFRA-01, SEC-01, ERR-01).
 # Vérifie les règles Edge de la Pull Zone : en-têtes de sécurité (§8.5), redirections 301,
 # statut 404, Cache-Control par type de fichier (§2, matrice des routes).
 # Usage : scripts/smoke-test.sh <url du site> [dossier du build, dist par défaut]
@@ -67,11 +67,10 @@ missing=$(headers "$site/smoke-page-inexistante/")
 check "URL inconnue : 404 et en-têtes de sécurité" "$missing" 404 "${security[@]}"
 check "URL inconnue : 404 en cache 300 s" "$missing" 404 'cache-control: .*max-age=300([,; ]|$)'
 
-# Redirections (INFRA-01, INFRA-03)
+# Redirections (INFRA-01)
 check "http → https" "$(headers "http://$host/")" 301 "location: https://$host/$"
 check "barre finale : /projet-etude → /projet-etude/" "$(headers "$site/projet-etude")" 301 \
   "location: ($site)?/projet-etude/$"
-check "?ref=salon → /salon/" "$(headers "$site/?ref=salon")" 301 "location: ($site)?/salon/$"
 
 # Cache-Control par type de fichier
 check_file() { # check_file <dossier> <motif> <libellé> <regex d'en-tête>…

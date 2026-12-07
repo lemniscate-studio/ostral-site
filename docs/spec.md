@@ -80,7 +80,7 @@ Tier S. Site entièrement statique : Astro 7 en `output: 'static'`, aucun adapta
 
 **ADR-006 — Données structurées limitées.** Décision : `WebPage` et `FAQPage` uniquement ; pas de `Organization` ni de `SoftwareApplication` avec prix ou avis, la marque étant fictive. Conséquences : aucun signal trompeur pour les moteurs.
 
-**ADR-007 — Variante salon en route statique.** Contexte : la copie prévoit `?ref=salon`. Décision : une route `/salon/` prérendue avec le même composant de page et une prop `variante="salon"` ; `?ref=salon` est redirigé en 301 vers `/salon/` par une règle Edge de la Pull Zone. Conséquences : aucun JS pour lire l'URL, la variante est mesurable comme une page. Rejeté : lecture du paramètre côté client (contenu changeant après affichage, CLS).
+**ADR-007 — Variante salon en route statique.** Contexte : la copie prévoit `?ref=salon`. Décision : une route `/salon/` prérendue avec le même composant de page et une prop `variante="salon"`. Pas de redirection de `?ref=salon` (abandonnée au déploiement : le QR code pointe directement vers `/salon/`). Conséquences : aucun JS pour lire l'URL, la variante est mesurable comme une page. Rejeté : lecture du paramètre côté client (contenu changeant après affichage, CLS).
 
 **ADR-008 — Politique des robots d'IA.** Conforme à l'ADR-012 du site Lemniscate : robots de recherche et d'indexation autorisés, robots d'entraînement refusés dans `robots.txt`. Aucun `llms.txt` (projet d'étude).
 
@@ -471,7 +471,7 @@ Tous les couples texte et fond sémantiques dépassent 4,5:1 dans les deux thèm
 | De bout en bout | Playwright, Chromium + WebKit, 390 px et 1 280 px | démo complète au clavier, formulaire (3 résultats + 3 erreurs), modale depuis les 4 déclencheurs, FAQ, thème forcé, `/salon/`, JS désactivé | chaque PR |
 | Accessibilité | axe via Playwright + protocole manuel | chaque page et chaque état de la démo et du formulaire, deux thèmes ; NVDA + Firefox et VoiceOver + Safari iOS en P6 | PR / P6 |
 | Performance | Lighthouse CI | budgets du §8.2 | chaque PR |
-| Après déploiement | script `curl` | en-têtes de sécurité, 301 de `?ref=salon`, 404, `Cache-Control` par type de fichier | chaque déploiement |
+| Après déploiement | script `curl` | en-têtes de sécurité, 404, `Cache-Control` par type de fichier | chaque déploiement |
 
 Budget de pipeline : ≤ 8 min par PR.
 
@@ -481,7 +481,6 @@ Budget de pipeline : ≤ 8 min par PR.
 | --- | --- | --- | --- | --- | --- |
 | INFRA-01 | Pull Zone Bunny, hébergement Storage, HTTPS forcé, `trailingSlash: 'always'` | `curl -I` sur http et sans barre finale → 301 | P0 | Blocker | studio |
 | INFRA-02 | Déploiement par GitHub Actions avec environnement `production` approuvé, purge complète en fin de pipeline | exécution réelle, page modifiée visible en < 1 min | P0 | Blocker | studio |
-| INFRA-03 | Règle Edge `?ref=salon` → 301 `/salon/` | test après déploiement | P5 | Must | CI |
 | FE-01 | Aucun texte visible en dur dans un composant | revue + recherche de chaînes françaises hors `src/content/` | P3 | Must | studio |
 | FE-02 | Aucune valeur littérale de taille, d'espace ou de couleur dans `blocks/` | Stylelint | P2 | Blocker | CI |
 | FE-03 | Thème : pas de flash au chargement, choix mémorisé, `color-scheme` cohérent | Playwright, `colorScheme` forcé + `localStorage` | P3 | Must | CI |
@@ -518,7 +517,7 @@ Une tâche = une PR. Estimation totale : 7 à 8 jours de studio, hors photo.
 | --- | --- | --- | --- | --- |
 | 1 | Initialiser le dépôt (Astro 7 statique, pnpm, TS strict, Prettier, Stylelint), décompresser le paquet d'assets | P0 | — | build vert |
 | 2 | CI : lint, `astro check`, Vitest, Playwright, Lighthouse CI (budgets dès le départ) | P0 | 1 | pipeline ≤ 8 min |
-| 3 | Bunny : Storage, Pull Zone, en-têtes, 404, règle salon ; workflow de déploiement | P0 | 1 | INFRA-01, 02 |
+| 3 | Bunny : Storage, Pull Zone, en-têtes, 404 ; workflow de déploiement | P0 | 1 | INFRA-01, 02 |
 | 4 | `Base.astro` : `<head>`, thème, polices, icônes, lien d'évitement | P1 | 1 | FE-03 |
 | 5 | Couches CSS : reset, global, compositions, utilitaires | P2 | 1 | FE-02 |
 | 6 | Collections de contenu et schémas, saisie de la copie complète | P2 | 1 | FE-01 |
