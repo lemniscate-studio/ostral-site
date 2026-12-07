@@ -33,6 +33,12 @@
   color: var(--color-panneau-sur-accent);
 }
 
+/* Sur panneau sombre : papier plein, encre dessus. */
+.bouton--clair {
+  background-color: var(--color-panneau-texte);
+  color: var(--color-encre);
+}
+
 /* Sur fond du thème. */
 .bouton--principal {
   background-color: var(--color-accent-texte);

@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { typo, typoProfonde } from '../../src/lib/typo';
+import { typo, typoHtml, typoProfonde } from '../../src/lib/typo';
 
 const fine = ' ';
 const ins = ' ';
@@ -30,5 +30,11 @@ describe('typo', () => {
       b: 2,
       c: true,
     });
+  });
+
+  it('corrige le texte d’un HTML rendu sans toucher aux balises', () => {
+    expect(typoHtml('<p><strong>Base</strong> : oui ?</p><a href="/?a=1">x</a>')).toBe(
+      `<p><strong>Base</strong>${ins}: oui${fine}?</p><a href="/?a=1">x</a>`,
+    );
   });
 });
