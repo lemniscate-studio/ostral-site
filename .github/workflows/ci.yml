@@ -1,0 +1,48 @@
+name: CI
+
+on:
+  pull_request:
+  push:
+    branches: [main]
+
+concurrency:
+  group: ci-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  ci:
+    runs-on: ubuntu-latest
+    timeout-minutes: 8
+    steps:
+      - uses: actions/checkout@v4
+      - uses: pnpm/action-setup@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version-file: .nvmrc
+          cache: pnpm
+      - run: pnpm install --frozen-lockfile
+
+      - name: Lint (Prettier, Stylelint)
+        run: pnpm lint
+      - name: Types et schémas (astro check)
+        run: pnpm check
+      - name: Tests unitaires et contrastes (Vitest)
+        run: pnpm test
+      - name: Build
+        run: pnpm build
+
+      - name: Navigateurs Playwright
+        run: pnpm exec playwright install --with-deps chromium webkit
+      - name: Bout en bout et accessibilité (Playwright + axe)
+        run: pnpm test:e2e
+      - name: Performance (Lighthouse CI)
+        run: pnpm lhci
+
+      - if: ${{ !cancelled() }}
+        uses: actions/upload-artifact@v4
+        with:
+          name: rapports
+          path: |
+            playwright-report/
+            .lighthouseci/
+          retention-days: 7

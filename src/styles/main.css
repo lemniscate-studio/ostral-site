@@ -1,0 +1,14 @@
+/* Ostral — point d'entrée CSS (CUBE CSS sur couches de cascade). Importé une fois dans Base.astro. */
+@layer reset, tokens, global, compositions, utilities, blocks, exceptions;
+
+@import './fonts.css';
+
+/* @import "./reset.css" layer(reset);  à créer (P2) */
+@import './tokens.css' layer(tokens);
+
+/* @import "./global.css" layer(global);  à créer (P2) */
+@import './compositions.css' layer(compositions);
+
+/* @import "./utilities.css" layer(utilities);  à créer (P2) */
+
+/* Les fichiers de blocs (blocks/*.css) déclarent eux-mêmes @layer blocks { … } et les exceptions @layer exceptions { … }. */

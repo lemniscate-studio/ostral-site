@@ -1,0 +1,58 @@
+<!doctype html><html lang="fr"><head><meta charset="utf-8"><style>
+@font-face{font-family:IS;src:url(instrument-sans-latin-wght-normal.woff2) format("woff2");font-weight:400 700}
+@font-face{font-family:P;src:url(poppins-latin-400-normal.woff2);font-weight:400}
+@font-face{font-family:P;src:url(poppins-latin-500-normal.woff2);font-weight:500}
+@font-face{font-family:P;src:url(poppins-latin-600-normal.woff2);font-weight:600}
+*{box-sizing:border-box;margin:0}
+body{width:1200px;height:630px;overflow:hidden;background:#0f1a2a;color:#f5f4ef;font-family:P;position:relative}
+.grid{position:absolute;inset:0;background-image:linear-gradient(#172437 1px,transparent 1px),linear-gradient(90deg,#172437 1px,transparent 1px);background-size:40px 40px;background-position:-1px -1px}
+.l{position:absolute;left:72px;top:64px;width:470px;bottom:64px;display:flex;flex-direction:column}
+.logo{height:40px;width:183px;align-self:flex-start}
+h1{font-family:IS;font-weight:600;font-size:58px;line-height:1.07;letter-spacing:-.03em;margin-top:auto}
+.sub{margin-top:24px;font-size:20px;line-height:1.6;color:#9aa3ae}
+.w{position:absolute;right:56px;top:50%;transform:translateY(-50%);width:580px;background:#172437;border:1px solid #2e3b4e;border-radius:16px;overflow:hidden;box-shadow:0 30px 60px rgba(0,0,0,.35)}
+.bar{height:44px;border-bottom:1px solid #2e3b4e;display:flex;align-items:center;gap:8px;padding:0 18px;font-size:13px;color:#9aa3ae}
+.dot{width:10px;height:10px;border-radius:50%;background:#2e3b4e}
+.bar span{margin-left:10px}
+.in{padding:22px 24px 16px}
+.t{font-family:IS;font-weight:600;font-size:22px;letter-spacing:-.01em}
+.ok{display:inline-flex;align-items:center;gap:8px;margin-top:10px;padding:5px 12px;border-radius:999px;background:rgba(29,187,40,.14);color:#1dbb28;font-size:13px;font-weight:500}
+.cols{display:grid;grid-template-columns:1fr 1fr 1fr;gap:34px;margin-top:22px;position:relative}
+.h{font-size:11px;letter-spacing:.06em;text-transform:uppercase;color:#9aa3ae;margin-bottom:10px}
+.c{background:#0f1a2a;border:1px solid #2e3b4e;border-radius:10px;padding:9px 11px;margin-bottom:9px;position:relative;z-index:1}
+.c b{display:flex;justify-content:space-between;font-weight:600;font-size:13px}
+.c b i{font-style:normal;font-weight:500;color:#9aa3ae}
+.c small{display:block;font-size:11px;color:#9aa3ae;margin-top:2px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.sig{border-color:#ff8a7a}
+.sig b{color:#ff8a7a}
+.cli{border-color:#1dbb28}
+svg.lines{position:absolute;inset:0;width:100%;height:100%;z-index:0}
+</style></head><body><div class="grid"></div>
+<div class="l"><svg class="logo" xmlns="http://www.w3.org/2000/svg" viewBox="0 10 3384 740" >
+<path fill="#F5F4EF" d="M397.42 11.02 A370 370 0 0 1 611.52 99.70 L533.19 190.61 A250 250 0 0 0 388.53 130.69 Z M650.30 138.48 A370 370 0 0 1 738.98 352.58 L619.31 361.47 A250 250 0 0 0 559.39 216.81 Z M611.52 660.30 A370 370 0 0 1 397.42 748.98 L388.53 629.31 A250 250 0 0 0 533.19 569.39 Z M342.58 748.98 A370 370 0 0 1 128.48 660.30 L206.81 569.39 A250 250 0 0 0 351.47 629.31 Z M89.70 621.52 A370 370 0 0 1 1.02 407.42 L120.69 398.53 A250 250 0 0 0 180.61 543.19 Z M1.02 352.58 A370 370 0 0 1 89.70 138.48 L180.61 216.81 A250 250 0 0 0 120.69 361.47 Z M128.48 99.70 A370 370 0 0 1 342.58 11.02 L351.47 130.69 A250 250 0 0 0 206.81 190.61 Z"></path>
+<path fill="#1DBB28" d="M738.98 407.42 A370 370 0 0 1 650.30 621.52 L559.39 543.19 A250 250 0 0 0 619.31 398.53 Z"></path>
+<path fill="#F5F4EF" d="M1202 750Q1121 750 1059.5 716.0Q998 682 964.0 621.5Q930 561 930 483Q930 405 964.0 346.0Q998 287 1059.5 253.5Q1121 220 1202 220Q1284 220 1345.0 253.5Q1406 287 1440.0 346.0Q1474 405 1474 483Q1474 561 1439.5 621.5Q1405 682 1344.0 716.0Q1283 750 1202 750ZM1202 649Q1242 649 1274.0 628.5Q1306 608 1324.0 570.5Q1342 533 1342 482Q1342 407 1302.5 364.0Q1263 321 1202 321Q1141 321 1101.0 364.0Q1061 407 1061 482Q1061 533 1079.5 570.5Q1098 608 1129.5 628.5Q1161 649 1202 649ZM1736 750Q1630 750 1567.0 705.5Q1504 661 1498 582H1613Q1618 621 1650.0 641.0Q1682 661 1736 661Q1785 661 1809.5 645.5Q1834 630 1834 601Q1834 580 1820.0 566.5Q1806 553 1767 544L1685 525Q1601 507 1560.5 468.5Q1520 430 1520 372Q1520 301 1574.5 260.5Q1629 220 1725 220Q1820 220 1877.5 260.5Q1935 301 1941 372H1826Q1821 341 1794.5 325.0Q1768 309 1722 309Q1679 309 1657.0 322.5Q1635 336 1635 362Q1635 382 1652.0 395.5Q1669 409 1709 419L1797 439Q1872 456 1910.5 498.0Q1949 540 1949 597Q1949 670 1893.0 710.0Q1837 750 1736 750ZM2235 750Q2141 750 2096.5 705.5Q2052 661 2052 572V329H1954V230H2052V114L2179 67V230H2318V329H2179V575Q2179 612 2199.0 630.0Q2219 648 2262 648Q2279 648 2292.5 645.5Q2306 643 2318 639V737Q2306 743 2284.0 746.5Q2262 750 2235 750ZM2384 740V230H2507V324Q2525 280 2558 254Q2601 220 2661 220Q2682 220 2691 224V343Q2686 341 2677.0 340.5Q2668 340 2655 340Q2582 340 2546.0 372.0Q2510 404 2510 474V740ZM3046 740Q3041 720 3039 696Q3037 680 3036 660Q3016 699 2981 721Q2935 750 2869 750Q2792 750 2746.5 711.5Q2701 673 2701 608Q2701 538 2752.0 497.0Q2803 456 2896 442L3032 421V396Q3032 356 3009.5 335.5Q2987 315 2941 315Q2896 315 2869.5 331.5Q2843 348 2837 379H2716Q2724 308 2784.0 264.0Q2844 220 2945 220Q3050 220 3104.0 267.5Q3158 315 3158 407V638Q3158 662 3161.5 687.0Q3165 712 3172 740ZM3032 501 2917 519Q2872 526 2849.5 544.0Q2827 562 2827 594Q2827 623 2848.0 638.5Q2869 654 2906 654Q2960 654 2996.0 627.0Q3032 600 3032 561ZM3258 740V20H3384V740Z"></path>
+</svg><h1>Un rappel de lots en 20 minutes, pas en deux jours</h1>
+<p class="sub">Traçabilité et rappel pour l'industrie agroalimentaire.</p></div>
+<div class="w"><div class="bar"><i class="dot"></i><i class="dot"></i><i class="dot"></i><span>Traçabilité · Retracer un lot</span></div>
+<div class="in"><p class="t">La chaîne du lot F-112-0318</p>
+<p class="ok"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>Chaîne complète : 1 fournisseur, 4 lots, 3 clients</p>
+<div class="cols" id="cols">
+<div><p class="h">Lot signalé</p><div class="c sig" id="a"><b>F-112-0318</b><small>Sel fin · Saline Morlenc</small><small>250 kg</small></div></div>
+<div><p class="h">Lots de fabrication</p>
+<div class="c" id="b1"><b>L-26-0412<i>410 u.</i></b><small>Rillettes de porc</small></div>
+<div class="c" id="b2"><b>L-26-0415<i>380 u.</i></b><small>Pâté de campagne</small></div>
+<div class="c" id="b3"><b>L-26-0419<i>300 u.</i></b><small>Rillettes de canard</small></div>
+<div class="c" id="b4"><b>L-26-0421<i>150 u.</i></b><small>Terrine forestière</small></div></div>
+<div><p class="h">Clients</p>
+<div class="c cli" id="c1"><b>Centrale Ardoise</b><small>370 u.</small></div>
+<div class="c cli" id="c2"><b>Grossiste Halbran</b><small>540 u.</small></div>
+<div class="c cli" id="c3"><b>Maison Quérel</b><small>330 u.</small></div></div>
+<svg class="lines" id="ln"></svg></div></div></div>
+<script>
+const box=document.getElementById('cols').getBoundingClientRect(),ln=document.getElementById('ln');
+const r=id=>{const b=document.getElementById(id).getBoundingClientRect();return{l:b.left-box.left,r:b.right-box.left,y:b.top-box.top+b.height/2}};
+const L=(a,b,c)=>{const p=document.createElementNS('http://www.w3.org/2000/svg','path');const x=(a.r+b.l)/2;p.setAttribute('d',`M${a.r} ${a.y}C${x} ${a.y} ${x} ${b.y} ${b.l} ${b.y}`);p.setAttribute('fill','none');p.setAttribute('stroke',c);p.setAttribute('stroke-width','1.5');ln.appendChild(p)};
+['b1','b2','b3','b4'].forEach(b=>L(r('a'),r(b),'#64718a'));
+[['b1','c1'],['b3','c1'],['b1','c2'],['b2','c2'],['b3','c3'],['b4','c3']].forEach(([a,b])=>L(r(a),r(b),'#1dbb28'));
+</script></body></html>

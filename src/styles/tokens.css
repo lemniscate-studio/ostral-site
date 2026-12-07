@@ -1,0 +1,166 @@
+/*
+ * Ostral — tokens (couche « tokens » de Cube CSS, importée par main.css)
+ * Mêmes noms que les tokens du fichier Paper « Ostral ».
+ *
+ * Typographie et espacements générés sur utopia.fyi :
+ * @link https://utopia.fyi/type/calculator?c=360,16,1.25,1280,16,1.414,4,0,&s=0.75|0.5|0.25,1.5|2|3|4|6,s-l|l-2xl&g=s,l,xl,12
+ * Min : 360 px, 16 px, ratio 1,25 (tierce majeure)
+ * Max : 1280 px, 16 px, ratio 1,414 (quarte augmentée)
+ * Les pas négatifs ne sont pas générés : ils descendraient sous le plancher de 14 px du design system.
+ */
+
+:root {
+  /* — Typographie fluide (Utopia) — */
+  --step-0: clamp(1rem, 1rem + 0vw, 1rem); /* corps */
+  --step-1: clamp(1.25rem, 1.1858rem + 0.2852vw, 1.414rem); /* titre-3 */
+  --step-2: clamp(1.5625rem, 1.3915rem + 0.7598vw, 1.9994rem); /* titre-2 */
+  --step-3: clamp(1.9531rem, 1.6111rem + 1.52vw, 2.8271rem); /* titre-1 */
+  --step-4: clamp(2.4414rem, 1.8325rem + 2.7064vw, 3.9976rem); /* display */
+
+  /* Hors échelle (fixes) */
+  --text-etiquette: 0.8125rem; /* 13 px, capitales */
+  --text-petit: 0.875rem; /* 14 px, plancher */
+  --text-chapo: 1.1875rem; /* 19 px */
+
+  /* — Espacements fluides (Utopia) — */
+  --space-3xs: clamp(0.25rem, 0.25rem + 0vw, 0.25rem);
+  --space-2xs: clamp(0.5rem, 0.5rem + 0vw, 0.5rem);
+  --space-xs: clamp(0.75rem, 0.75rem + 0vw, 0.75rem);
+  --space-s: clamp(1rem, 1rem + 0vw, 1rem);
+  --space-m: clamp(1.5rem, 1.5rem + 0vw, 1.5rem);
+  --space-l: clamp(2rem, 2rem + 0vw, 2rem);
+  --space-xl: clamp(3rem, 3rem + 0vw, 3rem);
+  --space-2xl: clamp(4rem, 4rem + 0vw, 4rem);
+  --space-3xl: clamp(6rem, 6rem + 0vw, 6rem);
+
+  /* One-up pairs */
+  --space-3xs-2xs: clamp(0.25rem, 0.1522rem + 0.4348vw, 0.5rem);
+  --space-2xs-xs: clamp(0.5rem, 0.4022rem + 0.4348vw, 0.75rem);
+  --space-xs-s: clamp(0.75rem, 0.6522rem + 0.4348vw, 1rem);
+  --space-s-m: clamp(1rem, 0.8043rem + 0.8696vw, 1.5rem);
+  --space-m-l: clamp(1.5rem, 1.3043rem + 0.8696vw, 2rem);
+  --space-l-xl: clamp(2rem, 1.6087rem + 1.7391vw, 3rem);
+  --space-xl-2xl: clamp(3rem, 2.6087rem + 1.7391vw, 4rem);
+  --space-2xl-3xl: clamp(4rem, 3.2174rem + 3.4783vw, 6rem); /* rythme vertical des sections */
+
+  /* Custom pairs */
+  --space-s-l: clamp(1rem, 0.6087rem + 1.7391vw, 2rem);
+  --space-l-2xl: clamp(2rem, 1.2174rem + 3.4783vw, 4rem);
+
+  /* — Grille (Utopia) — */
+  --grid-gutter: var(--space-s-l);
+  --grid-columns: 12;
+  --container-max: 75rem; /* 1200 px : largeur de contenu des maquettes (Utopia proposait 62rem) */
+
+  /* — Familles, graisses, interlignage, approche — */
+  --font-titre: 'Instrument Sans', 'Instrument Sans Repli', system-ui, sans-serif;
+  --font-texte: Poppins, 'Poppins Repli', system-ui, sans-serif;
+  --font-weight-regular: 400;
+  --font-weight-medium: 500;
+  --font-weight-semibold: 600;
+  --leading-display: 1.07;
+  --leading-titre: 1.14;
+  --leading-carte: 1.27;
+  --leading-chapo: 1.63;
+  --leading-petit: 1.64;
+  --leading-corps: 1.7;
+  --tracking-display: -0.03em;
+  --tracking-logotype: -0.028em;
+  --tracking-titre: -0.02em;
+  --tracking-carte: -0.01em;
+  --tracking-etiquette: 0.06em;
+
+  /* — Rayons — */
+  --radius-sm: 6px;
+  --radius-md: 10px;
+  --radius-lg: 16px;
+  --radius-pill: 999px;
+
+  /* — Palette — */
+  --color-encre: #0f1a2a;
+  --color-encre-2: #172437;
+  --color-encre-3: #2e3b4e;
+  --color-ardoise-foncee: #3c4653;
+  --color-ardoise-claire: #5b6470;
+  --color-ardoise: #64718a;
+  --color-acier: #7d8691;
+  --color-gris: #9aa3ae;
+  --color-inox: #c9ced4;
+  --color-papier: #f5f4ef;
+  --color-blanc: #fff;
+  --color-vert: #1dbb28;
+  --color-vert-fonce: #0f7a19;
+  --color-rouge: #b42318;
+  --color-corail: #ff8a7a;
+}
+
+/* — Couleurs sémantiques : thème clair (par défaut) — */
+:root,
+[data-theme='clair'] {
+  --color-fond: var(--color-papier);
+  --color-surface: var(--color-blanc);
+  --color-texte: var(--color-encre);
+  --color-texte-doux: var(--color-ardoise-claire);
+  --color-texte-appui: var(--color-ardoise-foncee);
+  --color-accent-texte: var(--color-vert-fonce);
+  --color-sur-accent: var(--color-blanc);
+  --color-bordure: var(--color-acier);
+  --color-filet: var(--color-inox);
+  --color-alerte: var(--color-rouge);
+  --color-alerte-fond: #fbeceb;
+  --color-inverse: var(--color-encre);
+  --color-sur-inverse: var(--color-papier);
+  --color-panneau: var(--color-encre);
+  --color-panneau-grille: var(--color-encre-2);
+  --color-panneau-carte: var(--color-encre-2);
+  --color-panneau-creux: var(--color-encre);
+  --color-vue: var(--color-blanc);
+  --color-vue-champ: var(--color-papier);
+}
+
+/* — Thème sombre : suit la préférence du système, sauf choix explicite — */
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme='clair']) {
+    --color-fond: var(--color-encre);
+    --color-surface: var(--color-encre-2);
+    --color-texte: var(--color-papier);
+    --color-texte-doux: var(--color-gris);
+    --color-texte-appui: #d3d8de;
+    --color-accent-texte: var(--color-vert);
+    --color-sur-accent: var(--color-encre);
+    --color-bordure: var(--color-ardoise);
+    --color-filet: var(--color-encre-3);
+    --color-alerte: var(--color-corail);
+    --color-alerte-fond: #3a2226;
+    --color-inverse: var(--color-papier);
+    --color-sur-inverse: var(--color-encre);
+    --color-panneau: var(--color-encre-2);
+    --color-panneau-grille: #1e2e45;
+    --color-panneau-carte: var(--color-encre);
+    --color-panneau-creux: var(--color-encre-2);
+    --color-vue: var(--color-encre);
+    --color-vue-champ: var(--color-encre-2);
+  }
+}
+
+[data-theme='sombre'] {
+  --color-fond: var(--color-encre);
+  --color-surface: var(--color-encre-2);
+  --color-texte: var(--color-papier);
+  --color-texte-doux: var(--color-gris);
+  --color-texte-appui: #d3d8de;
+  --color-accent-texte: var(--color-vert);
+  --color-sur-accent: var(--color-encre);
+  --color-bordure: var(--color-ardoise);
+  --color-filet: var(--color-encre-3);
+  --color-alerte: var(--color-corail);
+  --color-alerte-fond: #3a2226;
+  --color-inverse: var(--color-papier);
+  --color-sur-inverse: var(--color-encre);
+  --color-panneau: var(--color-encre-2);
+  --color-panneau-grille: #1e2e45;
+  --color-panneau-carte: var(--color-encre);
+  --color-panneau-creux: var(--color-encre-2);
+  --color-vue: var(--color-encre);
+  --color-vue-champ: var(--color-encre-2);
+}

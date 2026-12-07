@@ -1,0 +1,12 @@
+node_modules/
+dist/
+.astro/
+test-results/
+playwright-report/
+.lighthouseci/
+*.log
+.env*
+
+# Livrables d'origine, décompressés dans le dépôt
+ostral-assets.zip
+ostral-tokens.css

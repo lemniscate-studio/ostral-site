@@ -1,0 +1,6 @@
+/* Compositions CUBE CSS. Seul le conteneur est livré ici ; flow, cluster, repel, switcher, grid, sidebar et region sont à écrire en P2 (voir la spec, §4). */
+.wrapper {
+  max-width: var(--container-max);
+  padding-inline: var(--grid-gutter);
+  margin-inline: auto;
+}
