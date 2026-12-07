@@ -81,7 +81,7 @@ En-têtes de sécurité de la règle 4 (spec §8.5) : dans chaque action « Set 
 | `Permissions-Policy`         | `camera=(), microphone=(), geolocation=(), interest-cohort=()`                                                                                                                                                               |
 | `Cross-Origin-Opener-Policy` | `same-origin`                                                                                                                                                                                                                |
 
-La CSP ci-dessus est provisoire : la tâche 17 y ajoute le hash du script de thème (`script-src`) et l'instance Umami (`script-src`, `connect-src`). Le test de fumée ne vérifie que les directives stables (`default-src`, `frame-ancestors`).
+`script-src 'self'` suppose qu'aucun script n'est écrit dans le HTML : Astro sort tous les scripts en fichiers (`assetsInlineLimit: 0` dans `astro.config.ts`) et la CI échoue si un `<script>` exécutable en ligne apparaît dans `dist/`. La CSP ci-dessus est provisoire : la tâche 17 y ajoute le hash du script de thème (`script-src`) et l'instance Umami (`script-src`, `connect-src`). Le test de fumée ne vérifie que les directives stables (`default-src`, `frame-ancestors`).
 
 ### Vérifier à la main
 

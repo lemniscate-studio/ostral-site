@@ -30,6 +30,8 @@ jobs:
         run: pnpm test
       - name: Build
         run: pnpm build
+      - name: Aucun script en ligne (CSP script-src 'self')
+        run: "! grep -rlP '<script(?![^>]*\\b(src=|type=\"application/ld\\+json\"))[^>]*>' dist --include=*.html"
 
       - name: Navigateurs Playwright
         run: pnpm exec playwright install --with-deps chromium webkit
