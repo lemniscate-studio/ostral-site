@@ -2,7 +2,7 @@ import AxeBuilder from '@axe-core/playwright';
 import { expect, test } from '@playwright/test';
 
 // A11Y-01 : 0 violation, dans les deux thèmes. Ajouter chaque route ici à sa création.
-const routes = ['/'];
+const routes = ['/', '/salon/', '/projet-etude/'];
 
 for (const colorScheme of ['light', 'dark'] as const) {
   test.describe(`thème ${colorScheme}`, () => {

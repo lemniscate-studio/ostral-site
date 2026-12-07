@@ -1,0 +1,11 @@
+---
+// Lien vers /projet-etude/, intercepté par le script de la modale (spec §6.3). Sans JS, il mène à la page.
+import type { HTMLAttributes } from 'astro/types';
+
+type Props = HTMLAttributes<'a'>;
+const attrs = Astro.props;
+---
+
+<a href="/projet-etude/" data-modale="projet-etude" {...attrs}>
+  <slot />
+</a>

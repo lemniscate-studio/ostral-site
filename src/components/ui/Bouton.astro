@@ -1,0 +1,21 @@
+---
+// Lien si href, bouton sinon. Variantes : vert (sur panneau), principal, contour.
+import type { HTMLAttributes } from 'astro/types';
+
+type Props = (HTMLAttributes<'a'> & HTMLAttributes<'button'>) & {
+  variante?: 'vert' | 'principal' | 'contour';
+  large?: boolean;
+};
+const { variante = 'vert', large = false, href, class: classe, ...attrs } = Astro.props;
+const classes = ['bouton', `bouton--${variante}`, large && 'bouton--large', classe];
+---
+
+{href ? (
+  <a href={href} class:list={classes} {...attrs}>
+    <slot />
+  </a>
+) : (
+  <button type="button" class:list={classes} {...attrs}>
+    <slot />
+  </button>
+)}

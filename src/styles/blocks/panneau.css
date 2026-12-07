@@ -1,0 +1,175 @@
+/* Surfaces partagées : panneaux sombres, cartes, filets, pastilles. */
+.cadre-panneau {
+  padding-inline: var(--space-xs);
+}
+
+.cadre-panneau--hero {
+  padding-block-start: var(--space-xs);
+}
+
+.cadre-panneau--pied {
+  padding-block: var(--space-xs);
+}
+
+.panneau {
+  background-color: var(--color-panneau);
+  color: var(--color-panneau-texte);
+  border-radius: var(--radius-lg);
+}
+
+.panneau--grille {
+  background-image:
+    linear-gradient(var(--color-panneau-grille) 1px, transparent 1px),
+    linear-gradient(90deg, var(--color-panneau-grille) 1px, transparent 1px);
+  background-size: 40px 40px;
+}
+
+.panneau :focus-visible {
+  outline-color: var(--color-panneau-texte);
+}
+
+.carte {
+  overflow: hidden;
+  background-color: var(--color-surface);
+  border: 1px solid var(--color-filet);
+  border-radius: var(--radius-lg);
+}
+
+.carte-panneau {
+  padding: var(--space-m-l);
+  background-color: var(--color-panneau-carte);
+  border: 1px solid var(--color-panneau-filet);
+  border-radius: var(--radius-lg);
+}
+
+.flottant {
+  background-color: var(--color-surface);
+  border: 1px solid var(--color-filet);
+  border-radius: var(--radius-md);
+  box-shadow: var(--ombre-flottante);
+}
+
+/* Colonnes séparées par des filets, en pile quand la place manque. */
+.filets {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(var(--filets-min, 16rem), 100%), 1fr));
+  gap: var(--epaisseur-filet);
+  background-color: var(--color-filet);
+}
+
+.filets > * {
+  background-color: var(--color-fond);
+}
+
+.pastille-ok {
+  display: inline-flex;
+  flex: none;
+  align-items: center;
+  justify-content: center;
+  inline-size: var(--pastille, 24px);
+  block-size: var(--pastille, 24px);
+  background-color: var(--color-accent-texte);
+  color: var(--color-sur-accent);
+  border-radius: var(--radius-pill);
+}
+
+.pastille-ok .icone {
+  inline-size: 58%;
+  block-size: 58%;
+  stroke-width: 3;
+}
+
+.panneau .pastille-ok {
+  background-color: var(--color-panneau-accent);
+  color: var(--color-panneau-sur-accent);
+}
+
+.avatar {
+  display: inline-flex;
+  flex: none;
+  align-items: center;
+  justify-content: center;
+  inline-size: var(--avatar, 30px);
+  block-size: var(--avatar, 30px);
+  background-color: var(--color-inverse);
+  color: var(--color-sur-inverse);
+  border-radius: var(--radius-pill);
+  font-size: var(--text-etiquette);
+  font-weight: var(--font-weight-semibold);
+}
+
+.voyant {
+  display: inline-block;
+  flex: none;
+  inline-size: 8px;
+  block-size: 8px;
+  background-color: var(--color-vert);
+  border-radius: var(--radius-pill);
+}
+
+.liste-filets {
+  margin-block-start: var(--space-s);
+}
+
+.liste-filets li {
+  display: flex;
+  gap: var(--space-xs);
+  padding-block: var(--space-xs);
+  border-block-start: 1px solid var(--color-filet);
+}
+
+.liste-filets .icone {
+  --icone: 18px;
+
+  margin-block-start: var(--space-3xs);
+}
+
+.lien-panneau {
+  color: var(--color-panneau-accent);
+  font-weight: var(--font-weight-semibold);
+}
+
+.lien-fleche {
+  display: inline-flex;
+  gap: var(--space-2xs);
+  align-items: center;
+  color: var(--color-panneau-texte);
+  text-decoration: none;
+}
+
+.lien-fleche .icone {
+  --icone: 16px;
+
+  opacity: 0;
+  translate: -4px 0;
+  transition:
+    opacity 0.15s,
+    translate 0.15s;
+}
+
+.lien-fleche:hover .icone,
+.lien-fleche:focus-visible .icone {
+  opacity: 1;
+  translate: 0;
+}
+
+main:focus {
+  outline: none;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .is-visible .voyant {
+    animation: voyant 1.8s 2;
+  }
+}
+
+@keyframes voyant {
+  0% {
+    box-shadow: 0 0 0 0 rgb(29 187 40 / 50%);
+  }
+
+  70%,
+  100% {
+    box-shadow: 0 0 0 7px rgb(29 187 40 / 0%);
+  }
+}

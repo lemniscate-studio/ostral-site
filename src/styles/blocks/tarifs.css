@@ -1,0 +1,52 @@
+.tarifs__carte {
+  --filets-min: 17rem;
+
+  margin-block-start: var(--space-xl);
+  overflow: hidden;
+  border: 1px solid var(--color-filet);
+  border-radius: var(--radius-lg);
+}
+
+.tarifs__prix {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-2xs);
+  padding: var(--space-l-xl);
+  background-color: var(--color-panneau);
+  color: var(--color-panneau-texte);
+}
+
+.tarifs__doux {
+  color: var(--color-panneau-doux);
+}
+
+.tarifs__montant {
+  font-family: var(--font-titre);
+  font-size: var(--step-4);
+  font-weight: var(--font-weight-semibold);
+  line-height: var(--leading-display);
+  letter-spacing: var(--tracking-display);
+}
+
+.tarifs__montant span {
+  font-size: var(--step-2);
+  letter-spacing: 0;
+}
+
+.tarifs__bouton {
+  align-self: flex-start;
+  margin-block-start: var(--space-l);
+}
+
+.tarifs__colonne {
+  padding: var(--space-l-xl);
+  background-color: var(--color-surface);
+}
+
+.tarifs__groupes {
+  margin-block-start: var(--space-m);
+  padding-block: var(--space-xs);
+  padding-inline: var(--space-s);
+  background-color: var(--color-fond);
+  border-radius: var(--radius-md);
+}

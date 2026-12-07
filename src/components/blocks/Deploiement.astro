@@ -1,0 +1,96 @@
+---
+import type { CollectionEntry } from 'astro:content';
+import Icone from '../ui/Icone.astro';
+import LienModale from '../ui/LienModale.astro';
+import Symbole from '../ui/Symbole.astro';
+
+interface Props {
+  deploiement: CollectionEntry<'page'>['data']['deploiement'];
+}
+const { deploiement: d } = Astro.props;
+const s = d.integrations.schema;
+---
+
+<div class="cadre-panneau">
+  <section id="securite" class="deploiement panneau region" aria-labelledby="deploiement-titre">
+    <div class="wrapper">
+      <h2 id="deploiement-titre" class="deploiement__titre">
+        {d.titre}
+      </h2>
+      <ol role="list" class="frise" data-anime>
+        {d.semaines.map((s, i) => (
+          <li class:list={['frise__semaine', i === d.semaines.length - 1 && 'frise__semaine--fin']}>
+            <span class="frise__point" aria-hidden="true">
+              {i === d.semaines.length - 1 && <Icone nom="coche" />}
+            </span>
+            <p class="etiquette">{s.titre}</p>
+            <p>{s.texte}</p>
+          </li>
+        ))}
+      </ol>
+
+      <div class="deploiement__cartes grid">
+        <div class="carte-panneau">
+          <h3 class="deploiement__securite">{d.securite.titre}</h3>
+          <ul role="list" class="deploiement__points">
+            {d.securite.points.map((p) => (
+              <li>
+                <Icone nom={p.icone} />
+                {p.texte}
+              </li>
+            ))}
+          </ul>
+          <p>
+            <LienModale class="lien-panneau">{d.securite.lien}</LienModale>
+          </p>
+        </div>
+
+        <div class="carte-panneau deploiement__integrations">
+          <h3>{d.integrations.titre}</h3>
+          <p class="deploiement__doux">{d.integrations.texte}</p>
+          <div class="schema-erp" aria-hidden="true" data-anime>
+            <div class="schema-erp__ligne">
+              <div class="schema-erp__erp">
+                <strong>{s.erp}</strong>
+                {s.donnees.map((x: string) => (
+                  <span>{x}</span>
+                ))}
+              </div>
+              <div class="schema-erp__couloirs">
+                {s.couloirs.map((c: string, i: number) => (
+                  <div class="schema-erp__couloir">
+                    <p>{c}</p>
+                    <div
+                      class:list={[
+                        'schema-erp__voie',
+                        i === 0 ? 'schema-erp__voie--fichiers' : 'schema-erp__voie--api',
+                      ]}
+                    >
+                      <span />
+                      <span />
+                      <span />
+                    </div>
+                  </div>
+                ))}
+              </div>
+              <span class="schema-erp__ostral">
+                <Symbole />
+              </span>
+            </div>
+            <div class="schema-erp__pied">
+              <span>
+                <span class="voyant"></span>
+                {s.statut}
+              </span>
+              <span class="cluster">
+                {s.badges.map((b: string) => (
+                  <span class="badge">{b}</span>
+                ))}
+              </span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+</div>

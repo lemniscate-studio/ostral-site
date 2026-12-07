@@ -1,0 +1,8 @@
+.fonctionnement__surtitre {
+  color: var(--color-panneau-accent);
+}
+
+.fonctionnement__titre {
+  max-inline-size: 20em;
+  margin-block-start: var(--space-xs);
+}

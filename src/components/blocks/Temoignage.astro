@@ -1,0 +1,45 @@
+---
+import type { CollectionEntry } from 'astro:content';
+
+interface Props {
+  temoignage: CollectionEntry<'page'>['data']['temoignage'];
+}
+const { temoignage: t } = Astro.props;
+---
+
+<section id="temoignage" class="temoignage region" aria-labelledby="temoignage-titre">
+  <div class="wrapper">
+    <figure class="temoignage__figure">
+      <!-- ponytail: emplacement de la photo d'atelier (à produire, spec §9) ; <Picture> quand elle existe. -->
+      <div class="temoignage__photo" role="img" aria-label={t.photoAlt}>
+        <span class="petit">{t.photoLegende}</span>
+      </div>
+      <div>
+        <blockquote>
+          <p id="temoignage-titre" class="temoignage__titre">
+            {t.titre}
+          </p>
+          <p class="temoignage__citation chapo color-appui">{t.citation}</p>
+        </blockquote>
+        <figcaption class="temoignage__signature">
+          <span class="avatar" aria-hidden="true">
+            {t.initiales}
+          </span>
+          <span>
+            <strong>{t.nom}</strong>
+            <br />
+            <span class="color-doux">{t.fonction}</span>
+          </span>
+        </figcaption>
+        <ul role="list" class="temoignage__chiffres grid">
+          {t.chiffres.map((c) => (
+            <li>
+              <p class="temoignage__chiffre">{c.chiffre}</p>
+              <p class="petit color-doux">{c.texte}</p>
+            </li>
+          ))}
+        </ul>
+      </div>
+    </figure>
+  </div>
+</section>

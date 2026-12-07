@@ -1,0 +1,95 @@
+/* Exceptions CUBE : uniquement des états portés par des attributs. */
+
+/* — Démo jouable : écran, libellé de barre et texte d'étape selon data-stage / data-etape. — */
+ostral-demo[data-stage='saisie'] [data-ecran='saisie'],
+ostral-demo[data-stage='ouverture'] [data-ecran='ouverture'],
+ostral-demo[data-stage='recherche'] [data-ecran='recherche'],
+ostral-demo[data-stage='resultat'] [data-ecran='resultat'],
+ostral-demo[data-stage='dossier'] [data-ecran='dossier'],
+ostral-demo[data-stage='fin'] [data-ecran='fin'] {
+  display: flex;
+}
+
+[data-barre] {
+  display: none;
+}
+
+ostral-demo[data-etape='1'] [data-barre='saisie'],
+ostral-demo[data-etape='2'] [data-barre='trace'],
+ostral-demo[data-etape='3'] [data-barre='dossier'],
+ostral-demo[data-etape='1'] [data-detail='1'],
+ostral-demo[data-etape='2'] [data-detail='2'],
+ostral-demo[data-etape='3'] [data-detail='3'] {
+  display: block;
+}
+
+ostral-demo:not([data-stage='saisie']) .demo__lancer {
+  display: none;
+}
+
+ostral-demo[data-fiche] .demo__fiche {
+  display: flex;
+}
+
+ostral-demo[data-copie='ok'] [data-copier='avant'] {
+  display: none;
+}
+
+ostral-demo[data-copie='ok'] [data-copier='apres'] {
+  display: inline;
+}
+
+ostral-demo[data-copie] .demo__terminer {
+  display: inline-flex;
+}
+
+ostral-demo[data-copie='echec'] .demo__copie-echec {
+  display: block;
+  flex-basis: 100%;
+}
+
+/* Sans JS (élément non défini) : séquence statique saisie → résultat → dossier, sans boutons (spec §6.1). */
+ostral-demo:not(:defined)
+  :is([data-ecran='saisie'], [data-ecran='resultat'], [data-ecran='dossier']) {
+  display: flex;
+}
+
+ostral-demo:not(:defined) .demo__ecran + .demo__ecran {
+  margin-block-start: var(--space-l);
+  padding-block-start: var(--space-l);
+  border-block-start: 1px solid var(--color-panneau-filet);
+}
+
+ostral-demo:not(:defined) :is(.demo__corps button, .demo__lancer) {
+  display: none;
+}
+
+ostral-demo:not(:defined) .demo__details > div {
+  display: block;
+}
+
+/* — Formulaire : tri selon data-state. — */
+.demande__form[data-state='hors-cible'] .demande__hors-cible,
+.demande__form[data-state='grand-compte'] .demande__grand-compte,
+.demande__resume[data-visible] {
+  display: block;
+}
+
+.demande__form[data-state='hors-cible'] .demande__envoi {
+  display: none;
+}
+
+.demande__champ:has([aria-invalid='true']) .demande__erreur {
+  display: block;
+}
+
+/* Hors cible, il n'y a plus rien à envoyer : les erreurs n'ont plus d'objet. */
+.demande__form[data-state='hors-cible'] :is(.demande__resume, .demande__erreur) {
+  display: none;
+}
+
+/* — Modale : un seul contexte affiché. — */
+.modale[data-contexte='formulaire'] [data-contexte='lien'],
+.modale[data-contexte='lien'] [data-contexte='formulaire'] {
+  display: none;
+}

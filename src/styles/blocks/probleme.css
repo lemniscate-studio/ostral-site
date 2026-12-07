@@ -1,0 +1,78 @@
+.probleme {
+  padding-block-end: var(--space-2xl-3xl);
+}
+
+.probleme__tete {
+  display: grid;
+  grid-template-columns: minmax(0, 5fr) minmax(0, 7fr);
+  gap: var(--space-m) var(--space-2xl);
+  align-items: start;
+  padding-block-end: var(--space-xl);
+  border-block-end: 1px solid var(--color-filet);
+}
+
+.probleme__moment {
+  display: inline-flex;
+  gap: var(--space-2xs);
+  align-items: center;
+  padding-block: var(--space-3xs);
+  padding-inline: var(--space-2xs) var(--space-xs);
+  background-color: var(--color-alerte-fond);
+  color: var(--color-alerte);
+  border-radius: var(--radius-pill);
+  font-weight: var(--font-weight-semibold);
+}
+
+.probleme__scenario {
+  margin-block-start: var(--space-s);
+}
+
+.probleme__faits {
+  --filets-min: 16rem;
+}
+
+.probleme__faits li {
+  padding-block-start: var(--space-xl);
+  padding-inline-end: var(--space-l);
+}
+
+.probleme__faits li + li {
+  padding-inline-start: var(--space-l);
+}
+
+.probleme__icone {
+  --icone: 22px;
+
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  inline-size: 44px;
+  block-size: 44px;
+  background-color: var(--color-inverse);
+  color: var(--color-sur-inverse);
+  border-radius: var(--radius-md);
+}
+
+.probleme__faits h3 {
+  margin-block-start: var(--space-m);
+}
+
+.probleme__faits p {
+  margin-block-start: var(--space-2xs);
+}
+
+.probleme__sources {
+  margin-block-start: var(--space-xl);
+}
+
+@media (width < 48em) {
+  .probleme__tete {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .probleme__faits li,
+  .probleme__faits li + li {
+    padding-block: var(--space-l) 0;
+    padding-inline: 0;
+  }
+}

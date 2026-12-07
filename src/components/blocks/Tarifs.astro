@@ -1,0 +1,51 @@
+---
+import type { CollectionEntry } from 'astro:content';
+import Bouton from '../ui/Bouton.astro';
+import Icone from '../ui/Icone.astro';
+
+interface Props {
+  tarifs: CollectionEntry<'page'>['data']['tarifs'];
+}
+const { tarifs: t } = Astro.props;
+---
+
+<section id="tarifs" class="tarifs region" aria-labelledby="tarifs-titre">
+  <div class="wrapper">
+    <h2 id="tarifs-titre">{t.titre}</h2>
+    <div class="tarifs__carte filets">
+      <div class="tarifs__prix">
+        <p class="tarifs__doux">{t.aPartirDe}</p>
+        <p class="tarifs__montant">
+          <data value={t.prix}>
+            {t.prix} {t.devise}
+          </data>{' '}
+          <span>{t.taxe}</span>
+        </p>
+        <p class="petit tarifs__doux">{t.unite}</p>
+        <Bouton href="#demo" variante="vert" class="tarifs__bouton">
+          {t.bouton}
+        </Bouton>
+      </div>
+      <div class="tarifs__colonne">
+        <h3 class="etiquette color-doux">{t.inclusTitre}</h3>
+        <ul role="list" class="liste-filets">
+          {t.inclus.map((x) => (
+            <li>
+              <Icone nom="coche" />
+              {x}
+            </li>
+          ))}
+        </ul>
+      </div>
+      <div class="tarifs__colonne">
+        <h3 class="etiquette color-doux">{t.variationTitre}</h3>
+        <ul role="list" class="liste-filets">
+          {t.variation.map((x) => (
+            <li>{x}</li>
+          ))}
+        </ul>
+        <p class="tarifs__groupes">{t.groupes}</p>
+      </div>
+    </div>
+  </div>
+</section>

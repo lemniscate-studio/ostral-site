@@ -1,0 +1,13 @@
+---
+import Bouton from '../ui/Bouton.astro';
+
+interface Props {
+  texte: string;
+}
+---
+
+<div class="barre-demo">
+  <Bouton href="#demo" variante="principal" class="barre-demo__bouton">
+    {Astro.props.texte}
+  </Bouton>
+</div>

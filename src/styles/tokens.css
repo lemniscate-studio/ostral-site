@@ -92,6 +92,23 @@
   --color-vert-fonce: #0f7a19;
   --color-rouge: #b42318;
   --color-corail: #ff8a7a;
+  --color-nuit: #070d17; /* cadre de la tablette dans la démo */
+  --color-voile: rgb(15 26 42 / 70%); /* fond derrière la modale */
+
+  /* — Panneaux sombres (hero, démo, déploiement, formulaire, pied) : identiques dans les deux thèmes — */
+  --color-panneau-texte: var(--color-papier);
+  --color-panneau-doux: var(--color-gris);
+  --color-panneau-bordure: var(--color-ardoise);
+  --color-panneau-filet: var(--color-encre-3);
+  --color-panneau-accent: var(--color-vert);
+  --color-panneau-sur-accent: var(--color-encre);
+  --color-panneau-alerte: var(--color-corail);
+
+  /* — Ombres et mouvement — */
+  --ombre-flottante: 0 1px 2px rgb(15 26 42 / 6%), 0 12px 28px -10px rgb(15 26 42 / 22%);
+  --ease-sortie: cubic-bezier(0.2, 0.7, 0.2, 1);
+  --epaisseur-filet: 1px; /* filets tracés par l'écart d'une grille sur fond de couleur */
+  --text-logotype: clamp(5.25rem, 3rem + 10vw, 12.5rem); /* grand logotype du pied de page */
 }
 
 /* — Couleurs sémantiques : thème clair (par défaut) — */

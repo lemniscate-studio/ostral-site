@@ -1,0 +1,65 @@
+---
+import type { CollectionEntry } from 'astro:content';
+import Bouton from '../ui/Bouton.astro';
+import Icone from '../ui/Icone.astro';
+import LienModale from '../ui/LienModale.astro';
+import Symbole from '../ui/Symbole.astro';
+
+type Data = CollectionEntry<'page'>['data'];
+interface Props {
+  nav: Data['nav'];
+  general: Data['general'];
+}
+const { nav, general } = Astro.props;
+---
+
+<header class="site-header">
+  <a class="site-header__logo" href="/" aria-label={general.accueil}>
+    <Symbole />
+    <span aria-hidden="true">ostral</span>
+  </a>
+
+  <nav class="site-header__nav" aria-label={general.navigation}>
+    <ul role="list" class="cluster">
+      {nav.liens.map((l) => (
+        <li>
+          <a href={l.ancre}>{l.texte}</a>
+        </li>
+      ))}
+    </ul>
+  </nav>
+  <div class="site-header__actions cluster">
+    <LienModale class="site-header__connexion">{nav.connexion}</LienModale>
+    <Bouton href="#demo" variante="vert" class="site-header__demo">
+      {nav.demo}
+    </Bouton>
+  </div>
+
+  <!-- Téléphone : menu dépliant natif, sans JS -->
+  <details class="site-header__menu">
+    <summary aria-label={general.menu}>
+      <Icone nom="menu" />
+    </summary>
+    <nav aria-label={general.navigation}>
+      <ul role="list">
+        {nav.liens.map((l) => (
+          <li>
+            <a href={l.ancre}>{l.texte}</a>
+          </li>
+        ))}
+        <li>
+          <LienModale>{nav.connexion}</LienModale>
+        </li>
+      </ul>
+    </nav>
+  </details>
+</header>
+
+<script>
+  // Referme le menu du téléphone après le choix d'une ancre.
+  document
+    .querySelectorAll<HTMLAnchorElement>('.site-header__menu a')
+    .forEach((a) =>
+      a.addEventListener('click', () => a.closest('details')?.removeAttribute('open')),
+    );
+</script>

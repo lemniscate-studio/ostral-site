@@ -1,0 +1,392 @@
+.deploiement__titre {
+  max-inline-size: 22em;
+}
+
+/* Frise des 4 semaines : la ligne avance au défilement (repli : ligne pleine). */
+.frise {
+  position: relative;
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: var(--space-m);
+  margin-block-start: var(--space-xl);
+}
+
+.frise::before,
+.frise::after {
+  position: absolute;
+  inset-block-start: 7px;
+  inset-inline-start: 8px;
+  inline-size: calc(75% + 10px);
+  block-size: 2px;
+  content: '';
+  background-color: var(--color-panneau-filet);
+}
+
+.frise::after {
+  background-color: var(--color-panneau-doux);
+  transform-origin: left;
+}
+
+.frise__semaine {
+  position: relative;
+  padding-block-start: var(--space-l);
+}
+
+.frise__semaine > p:last-child {
+  margin-block-start: var(--space-2xs);
+}
+
+.frise .etiquette {
+  color: var(--color-panneau-doux);
+}
+
+.frise__point {
+  position: absolute;
+  inset-block-start: 0;
+  inset-inline-start: 0;
+  z-index: 1;
+  inline-size: 16px;
+  block-size: 16px;
+  background-color: var(--color-panneau-doux);
+  border-radius: var(--radius-pill);
+}
+
+.frise__semaine--fin .frise__point {
+  --icone: 12px;
+
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  inset-block-start: -3px;
+  inset-inline-start: -3px;
+  inline-size: 22px;
+  block-size: 22px;
+  background-color: var(--color-panneau-accent);
+  color: var(--color-panneau-sur-accent);
+}
+
+.frise__semaine--fin .frise__point .icone {
+  stroke-width: 3.5;
+}
+
+.frise .frise__semaine--fin .etiquette {
+  color: var(--color-panneau-accent);
+}
+
+.deploiement__cartes {
+  --grid-min: 22rem;
+  --gutter: var(--space-s);
+
+  margin-block-start: var(--space-2xl);
+}
+
+.deploiement__securite {
+  font-size: var(--step-2);
+  line-height: var(--leading-titre);
+  letter-spacing: var(--tracking-titre);
+}
+
+.deploiement__points {
+  margin-block: var(--space-m) var(--space-s);
+}
+
+.deploiement__points li {
+  display: flex;
+  gap: var(--space-s);
+  padding-block: var(--space-xs);
+  border-block-start: 1px solid var(--color-panneau-filet);
+}
+
+.deploiement__points .icone {
+  margin-block-start: var(--space-3xs);
+  color: var(--color-panneau-doux);
+}
+
+.deploiement__integrations {
+  display: flex;
+  flex-direction: column;
+}
+
+.deploiement__doux {
+  margin-block: var(--space-xs) var(--space-l);
+  color: var(--color-panneau-doux);
+}
+
+/* Schéma ERP à deux couloirs (vertical quand la carte est étroite). */
+.schema-erp {
+  container: schema / inline-size;
+  margin-block-start: auto;
+  padding: var(--space-m);
+  background-color: var(--color-panneau-creux);
+  background-image: radial-gradient(var(--color-panneau-filet) 1px, transparent 1.3px);
+  background-size: 16px 16px;
+  border: 1px solid var(--color-panneau-filet);
+  border-radius: var(--radius-md);
+  font-size: var(--text-etiquette);
+  line-height: 1.4;
+}
+
+.schema-erp__ligne {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr) auto;
+  gap: var(--space-xs);
+  align-items: center;
+}
+
+.schema-erp__erp {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-2xs);
+  padding-block: var(--space-xs);
+  padding-inline: var(--space-s);
+  background-color: var(--color-panneau-carte);
+  border: 1px solid var(--color-panneau-bordure);
+  border-radius: var(--radius-md);
+  box-shadow: 0 12px 28px -12px rgb(0 0 0 / 60%);
+}
+
+.schema-erp__erp strong {
+  font-size: var(--text-petit);
+}
+
+.schema-erp__erp span {
+  display: flex;
+  gap: var(--space-2xs);
+  align-items: center;
+  color: var(--color-panneau-doux);
+}
+
+.schema-erp__erp span::before {
+  inline-size: 6px;
+  block-size: 6px;
+  content: '';
+  background-color: var(--color-panneau-bordure);
+  border-radius: 2px;
+}
+
+.schema-erp__couloirs {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-m);
+  padding-inline: var(--space-3xs);
+}
+
+.schema-erp__couloir p {
+  margin-block-end: var(--space-2xs);
+  color: var(--color-panneau-doux);
+  text-align: center;
+}
+
+.schema-erp__voie {
+  position: relative;
+  block-size: 0;
+  border-block-start: 1.5px dashed var(--color-panneau-bordure);
+}
+
+.schema-erp__voie span {
+  position: absolute;
+  inline-size: 11px;
+  block-size: 14px;
+  inset-block-start: -7px;
+  background-color: var(--color-papier);
+  border-radius: 2px;
+  box-shadow: inset 0 -3px 0 var(--color-inox);
+}
+
+.schema-erp__voie--api span {
+  inline-size: 8px;
+  block-size: 8px;
+  inset-block-start: -4px;
+  background-color: var(--color-vert);
+  border-radius: var(--radius-pill);
+  box-shadow: none;
+}
+
+.schema-erp__voie span:nth-child(1) {
+  inset-inline-start: 0;
+}
+
+.schema-erp__voie span:nth-child(2) {
+  inset-inline-start: 45%;
+}
+
+.schema-erp__voie span:nth-child(3) {
+  inset-inline-start: calc(100% - 11px);
+}
+
+.schema-erp__ostral {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  inline-size: 72px;
+  block-size: 72px;
+  background-color: var(--color-panneau);
+  border: 1px solid var(--color-panneau-bordure);
+  border-radius: var(--radius-lg);
+}
+
+.schema-erp__ostral .symbole {
+  inline-size: 28px;
+  block-size: 28px;
+}
+
+.schema-erp__pied {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-2xs);
+  align-items: center;
+  justify-content: space-between;
+  margin-block-start: var(--space-m);
+  padding-block-start: var(--space-s);
+  border-block-start: 1px solid var(--color-panneau-filet);
+}
+
+.schema-erp__pied > span:first-child {
+  display: inline-flex;
+  gap: var(--space-2xs);
+  align-items: center;
+}
+
+.schema-erp__pied .cluster {
+  --gutter: var(--space-2xs);
+}
+
+.schema-erp .badge {
+  padding-inline: var(--space-2xs);
+  color: var(--color-panneau-doux);
+  border: 1px solid var(--color-panneau-filet);
+  border-radius: var(--radius-pill);
+}
+
+@container schema (width < 24rem) {
+  .schema-erp__ligne {
+    grid-template-columns: minmax(0, 1fr);
+    gap: var(--space-2xs);
+    justify-items: center;
+  }
+
+  .schema-erp__couloirs {
+    flex-direction: row;
+    gap: var(--space-2xl);
+  }
+
+  .schema-erp__couloir {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+  }
+
+  .schema-erp__voie {
+    block-size: 72px;
+    border-block-start: 0;
+    border-inline-start: 1.5px dashed var(--color-panneau-bordure);
+  }
+
+  .schema-erp__voie span {
+    inset-inline-start: -6px;
+  }
+
+  .schema-erp__voie--api span {
+    inset-inline-start: -5px;
+  }
+
+  .schema-erp__voie span:nth-child(1) {
+    inset-block-start: 0;
+  }
+
+  .schema-erp__voie span:nth-child(2) {
+    inset-block-start: 45%;
+  }
+
+  .schema-erp__voie span:nth-child(3) {
+    inset-block-start: calc(100% - 14px);
+  }
+}
+
+@media (width < 48em) {
+  .frise {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 0;
+  }
+
+  .frise::before,
+  .frise::after {
+    inline-size: 2px;
+    block-size: calc(100% - 4.5rem);
+    inset-inline-start: 7px;
+    transform-origin: top;
+  }
+
+  .frise__semaine {
+    padding-block: 0;
+    padding-block-end: var(--space-m);
+    padding-inline-start: var(--space-l);
+  }
+
+  .carte-panneau {
+    padding: var(--space-m);
+  }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  @supports (animation-timeline: view()) {
+    .frise::after {
+      animation: progression linear both;
+      animation-timeline: view();
+      animation-range: entry 30% cover 55%;
+    }
+
+    @media (width < 48em) {
+      .frise::after {
+        animation-name: progression-verticale;
+      }
+    }
+  }
+
+  .is-visible .schema-erp__voie span {
+    animation: couloir 2.4s linear 2 backwards;
+  }
+
+  .is-visible .schema-erp__voie span:nth-child(2) {
+    animation-delay: 0.8s;
+  }
+
+  .is-visible .schema-erp__voie span:nth-child(3) {
+    animation-delay: 1.6s;
+  }
+}
+
+@keyframes progression {
+  from {
+    transform: scaleX(0);
+  }
+}
+
+@keyframes progression-verticale {
+  from {
+    transform: scaleY(0);
+  }
+}
+
+@keyframes couloir {
+  0% {
+    inset-inline-start: 0;
+    opacity: 0;
+  }
+
+  12%,
+  86% {
+    opacity: 1;
+  }
+
+  100% {
+    inset-inline-start: calc(100% - 11px);
+    opacity: 0;
+  }
+}
+
+@container schema (width < 24rem) {
+  .is-visible .schema-erp__voie span {
+    animation: none;
+  }
+}

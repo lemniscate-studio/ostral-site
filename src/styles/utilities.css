@@ -1,0 +1,65 @@
+.visually-hidden:not(:focus, :active) {
+  position: absolute;
+  inline-size: 1px;
+  block-size: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+
+.etiquette {
+  font-family: var(--font-texte);
+  font-size: var(--text-etiquette);
+  font-weight: var(--font-weight-semibold);
+  line-height: 1.4;
+  letter-spacing: var(--tracking-etiquette);
+  text-transform: uppercase;
+}
+
+.chapo {
+  font-size: var(--text-chapo);
+  line-height: var(--leading-chapo);
+}
+
+.petit {
+  font-size: var(--text-petit);
+  line-height: var(--leading-petit);
+}
+
+.titre-carte {
+  font-family: var(--font-titre);
+  font-size: var(--step-1);
+  font-weight: var(--font-weight-semibold);
+  line-height: var(--leading-carte);
+  letter-spacing: var(--tracking-carte);
+}
+
+.titre-section {
+  font-family: var(--font-titre);
+  font-size: var(--step-3);
+  font-weight: var(--font-weight-semibold);
+  line-height: var(--leading-titre);
+  letter-spacing: var(--tracking-titre);
+}
+
+.color-doux {
+  color: var(--color-texte-doux);
+}
+
+.color-appui {
+  color: var(--color-texte-appui);
+}
+
+.color-accent {
+  color: var(--color-accent-texte);
+}
+
+.chiffres {
+  font-variant-numeric: tabular-nums;
+}
+
+.icone {
+  inline-size: var(--icone, 1.25em);
+  block-size: var(--icone, 1.25em);
+  flex: none;
+}

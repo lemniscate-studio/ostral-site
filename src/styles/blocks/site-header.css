@@ -1,0 +1,140 @@
+.evitement {
+  position: absolute;
+  inset-block-start: -100px;
+  inset-inline-start: var(--space-s);
+  z-index: 10;
+  padding-block: var(--space-xs);
+  padding-inline: var(--space-s);
+  background-color: var(--color-surface);
+  color: var(--color-texte);
+  border-radius: var(--radius-md);
+}
+
+.evitement:focus {
+  inset-block-start: var(--space-s);
+}
+
+/* Posé sur le panneau du hero, hors de <main>. */
+.site-header {
+  position: absolute;
+  inset-block-start: var(--space-xs);
+  inset-inline: var(--space-xs);
+  z-index: 3;
+  display: flex;
+  gap: var(--space-m);
+  align-items: center;
+  justify-content: space-between;
+  padding-block: var(--space-s);
+  padding-inline: var(--space-m);
+  color: var(--color-panneau-texte);
+}
+
+.site-header :focus-visible {
+  outline-color: var(--color-panneau-texte);
+}
+
+.site-header a:not(.bouton) {
+  color: inherit;
+  font-size: var(--text-petit);
+  font-weight: var(--font-weight-medium);
+  text-decoration: none;
+}
+
+.site-header a:not(.bouton):hover {
+  text-decoration: underline;
+}
+
+.site-header .site-header__logo {
+  display: inline-flex;
+  gap: var(--space-2xs);
+  align-items: center;
+  font-family: var(--font-titre);
+  font-size: var(--step-1);
+  font-weight: var(--font-weight-semibold);
+  line-height: 1;
+  letter-spacing: var(--tracking-logotype);
+}
+
+.site-header__logo:hover {
+  text-decoration: none;
+}
+
+.site-header__logo .symbole {
+  inline-size: 28px;
+  block-size: 28px;
+}
+
+.site-header__nav ul {
+  --gutter: var(--space-l);
+}
+
+.site-header__actions {
+  --gutter: var(--space-m);
+}
+
+.site-header__demo {
+  min-block-size: 44px;
+  font-size: var(--text-petit);
+}
+
+.site-header__menu {
+  display: none;
+}
+
+.site-header__menu summary {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  inline-size: 44px;
+  block-size: 44px;
+  list-style: none;
+  border: 1px solid var(--color-panneau-bordure);
+  border-radius: var(--radius-md);
+  cursor: pointer;
+}
+
+.site-header__menu summary::-webkit-details-marker {
+  display: none;
+}
+
+.site-header__menu nav {
+  position: absolute;
+  inset-block-start: 100%;
+  inset-inline: 0;
+  padding-block: var(--space-2xs) var(--space-s);
+  padding-inline: var(--space-s);
+  background-color: var(--color-panneau-carte);
+  border: 1px solid var(--color-panneau-filet);
+  border-radius: var(--radius-lg);
+}
+
+.site-header__menu li a:not(.bouton) {
+  display: block;
+  padding-block: var(--space-xs);
+  font-size: var(--text-chapo);
+}
+
+.site-header__menu li + li {
+  border-block-start: 1px solid var(--color-panneau-filet);
+}
+
+@media (width < 60em) {
+  .site-header {
+    padding-block: var(--space-2xs);
+    padding-inline: var(--space-s) var(--space-2xs);
+  }
+
+  .site-header__nav,
+  .site-header__actions {
+    display: none;
+  }
+
+  .site-header__menu {
+    display: block;
+  }
+
+  .site-header__logo .symbole {
+    inline-size: 24px;
+    block-size: 24px;
+  }
+}
