@@ -5,8 +5,8 @@ import { getEntry } from 'astro:content';
 interface Props {
   titre?: string;
   description?: string;
-  /** Chemin canonique, par défaut celui de la page. */
-  canonique?: string;
+  /** Chemin canonique, par défaut celui de la page ; false pour n'en déclarer aucun (404). */
+  canonique?: string | false;
   noindex?: boolean;
 }
 
@@ -17,7 +17,7 @@ const {
   canonique = Astro.url.pathname,
   noindex = false,
 } = Astro.props;
-const urlCanonique = new URL(canonique, Astro.site);
+const urlCanonique = canonique === false ? undefined : new URL(canonique, Astro.site);
 const image = new URL('/og/ostral-partage.png', Astro.site);
 ---
 
@@ -28,7 +28,7 @@ const image = new URL('/og/ostral-partage.png', Astro.site);
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <title>{titre}</title>
     <meta name="description" content={description} />
-    <link rel="canonical" href={urlCanonique} />
+    {urlCanonique && <link rel="canonical" href={urlCanonique} />}
     {noindex && <meta name="robots" content="noindex" />}
 
     <link
@@ -54,7 +54,7 @@ const image = new URL('/og/ostral-partage.png', Astro.site);
 
     <meta property="og:type" content="website" />
     <meta property="og:locale" content="fr_FR" />
-    <meta property="og:url" content={urlCanonique} />
+    {urlCanonique && <meta property="og:url" content={urlCanonique} />}
     <meta property="og:title" content={seo.partageTitre} />
     <meta property="og:description" content={seo.partageDescription} />
     <meta property="og:image" content={image} />

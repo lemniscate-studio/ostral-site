@@ -1,0 +1,46 @@
+---
+// Pages légales (§3) : une entrée de src/content/legal/ = une route (/confidentialite/, /mentions-legales/).
+import { getCollection, getEntry, type CollectionEntry } from 'astro:content';
+import SiteFooter from '../components/blocks/SiteFooter.astro';
+import Icone from '../components/ui/Icone.astro';
+import Base from '../layouts/Base.astro';
+import { typoHtml } from '../lib/typo';
+
+export async function getStaticPaths() {
+  const pages = await getCollection('legal');
+  return pages.map((entree) => ({ params: { legale: entree.id }, props: { entree } }));
+}
+
+const { entree } = Astro.props as { entree: CollectionEntry<'legal'> };
+const { titre, description, avertissement, miseAJour } = entree.data;
+const { general, pied } = (await getEntry('page', 'accueil'))!.data;
+const corps = typoHtml(entree.rendered?.html ?? '');
+const date = new Intl.DateTimeFormat('fr-FR', { dateStyle: 'long', timeZone: 'UTC' }).format(
+  miseAJour,
+);
+---
+
+<Base titre={`${titre} | Ostral`} description={description}>
+  <main id="contenu" class="page-legale wrapper flow">
+    <p>
+      <a class="page-legale__retour" href="/">
+        <Icone nom="fleche-droite" class="page-legale__fleche" />
+        {general.retour}
+      </a>
+    </p>
+    <header class="page-legale__entete flow">
+      <h1 class="page-legale__titre">{titre}</h1>
+      <p class="petit color-doux">
+        {general.miseAJour} <time datetime={miseAJour.toISOString().slice(0, 10)}>{date}</time>
+      </p>
+    </header>
+    {avertissement && (
+      <p class="page-legale__avertissement">
+        <Icone nom="info" />
+        {avertissement}
+      </p>
+    )}
+    <div class="page-legale__corps flow" set:html={corps} />
+  </main>
+  <SiteFooter pied={pied} prefixe="/" />
+</Base>
