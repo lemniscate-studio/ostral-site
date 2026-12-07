@@ -13,7 +13,7 @@
     "check": "astro check",
     "lint": "prettier --check . && stylelint \"src/**/*.css\"",
     "format": "prettier --write . && stylelint --fix \"src/**/*.css\"",
-    "test": "vitest run",
+    "test": "vitest run --dir tests/unit",
     "test:e2e": "playwright test",
     "lhci": "lhci autorun"
   },
