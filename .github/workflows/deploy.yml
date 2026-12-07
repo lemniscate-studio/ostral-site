@@ -1,0 +1,67 @@
+# Déploiement de production (tâche 3 ; spec §2, §10 ; INFRA-01, INFRA-02).
+# À chaque push sur `main` (ou à la main) : build → envoi différentiel vers Bunny Storage
+# (fichiers absents du build supprimés) → purge complète de la Pull Zone → test de fumée.
+# Le job attend l'approbation de l'environnement GitHub `production` (README › Déploiement).
+name: Déploiement
+
+on:
+  push:
+    branches: [main]
+    paths-ignore:
+      - docs/**
+      - tests/**
+      - README.md
+      - .github/workflows/ci.yml
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+# Un déploiement à la fois ; un envoi en cours n'est jamais interrompu (zone à moitié écrite).
+concurrency:
+  group: deploy-production
+  cancel-in-progress: false
+
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    environment:
+      name: production
+      url: https://ostral.lemniscate.studio/
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: pnpm/action-setup@73e46992e05b19abd31f2f3c20e0e7370d762115 # v6.1.1
+      - uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1 # v7.1.0
+        with:
+          node-version-file: .nvmrc
+          cache: pnpm
+      - run: pnpm install --frozen-lockfile
+
+      - name: Build
+        env:
+          ASTRO_TELEMETRY_DISABLED: '1'
+        run: pnpm build
+
+      - name: Envoi différentiel vers Bunny Storage
+        env:
+          BUNNY_STORAGE_ZONE: ${{ vars.BUNNY_STORAGE_ZONE }}
+          BUNNY_STORAGE_ENDPOINT: ${{ vars.BUNNY_STORAGE_ENDPOINT }}
+          BUNNY_STORAGE_PASSWORD: ${{ secrets.BUNNY_STORAGE_PASSWORD }}
+        run: node scripts/bunny-deploy.mjs dist
+
+      - name: Purge complète de la Pull Zone
+        env:
+          BUNNY_API_KEY: ${{ secrets.BUNNY_API_KEY }}
+          PULL_ZONE_ID: ${{ vars.BUNNY_PULL_ZONE_ID }}
+        run: >-
+          curl -fsS -X POST --max-time 30 --retry 3 --retry-all-errors
+          -H "AccessKey: $BUNNY_API_KEY" -H 'Content-Type: application/json' -d '{}'
+          "https://api.bunny.net/pullzone/${PULL_ZONE_ID}/purgeCache"
+
+      - name: Test de fumée
+        run: |
+          sleep 10
+          bash scripts/smoke-test.sh https://ostral.lemniscate.studio dist
