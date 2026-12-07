@@ -2,7 +2,7 @@
 import type { CollectionEntry } from 'astro:content';
 import Icone from '../ui/Icone.astro';
 import LienModale from '../ui/LienModale.astro';
-import Symbole from '../ui/Symbole.astro';
+import Logo from '../ui/Logo.astro';
 
 interface Props {
   pied: CollectionEntry<'page'>['data']['pied'];
@@ -44,10 +44,7 @@ const href = (h?: string) => (h?.startsWith('#') ? `${prefixe}${h}` : h);
       </nav>
     ))}
     <div class="site-footer__case site-footer__logotype">
-      <p>
-        <Symbole />
-        <span>ostral</span>
-      </p>
+      <Logo />
     </div>
     <div class="site-footer__case site-footer__infos">
       <nav aria-labelledby="pied-infos">

@@ -46,22 +46,16 @@
 
 .site-header .site-header__logo {
   display: inline-flex;
-  gap: var(--space-2xs);
   align-items: center;
-  font-family: var(--font-titre);
-  font-size: var(--step-1);
-  font-weight: var(--font-weight-semibold);
-  line-height: 1;
-  letter-spacing: var(--tracking-logotype);
 }
 
 .site-header__logo:hover {
   text-decoration: none;
 }
 
-.site-header__logo .symbole {
-  inline-size: 28px;
+.site-header__logo .logo {
   block-size: 28px;
+  inline-size: auto;
 }
 
 .site-header__nav ul {
@@ -133,8 +127,7 @@
     display: block;
   }
 
-  .site-header__logo .symbole {
-    inline-size: 24px;
+  .site-header__logo .logo {
     block-size: 24px;
   }
 }

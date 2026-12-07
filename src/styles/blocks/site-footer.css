@@ -33,20 +33,11 @@
   min-block-size: 340px;
 }
 
-.site-footer__logotype p {
-  display: inline-flex;
-  gap: var(--space-s-l);
-  align-items: center;
-  font-family: var(--font-titre);
-  font-size: var(--text-logotype);
-  font-weight: var(--font-weight-semibold);
-  line-height: 0.9;
-  letter-spacing: var(--tracking-logotype);
-}
-
-.site-footer__logotype .symbole {
-  inline-size: 0.82em;
-  block-size: 0.82em;
+/* Le logotype occupe la case, sans dépasser la hauteur prévue par --text-logotype. */
+.site-footer__logotype .logo {
+  inline-size: 100%;
+  max-inline-size: calc(var(--text-logotype) * 3.75);
+  block-size: auto;
 }
 
 .site-footer__infos {

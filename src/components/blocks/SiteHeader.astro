@@ -3,7 +3,7 @@ import type { CollectionEntry } from 'astro:content';
 import Bouton from '../ui/Bouton.astro';
 import Icone from '../ui/Icone.astro';
 import LienModale from '../ui/LienModale.astro';
-import Symbole from '../ui/Symbole.astro';
+import Logo from '../ui/Logo.astro';
 
 type Data = CollectionEntry<'page'>['data'];
 interface Props {
@@ -15,8 +15,7 @@ const { nav, general } = Astro.props;
 
 <header class="site-header">
   <a class="site-header__logo" href="/" aria-label={general.accueil}>
-    <Symbole />
-    <span aria-hidden="true">ostral</span>
+    <Logo />
   </a>
 
   <nav class="site-header__nav" aria-label={general.navigation}>
