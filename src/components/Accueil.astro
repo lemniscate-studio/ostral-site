@@ -1,0 +1,79 @@
+---
+// La page de lancement ; /salon/ la rend avec variante="salon" (ADR-007).
+import { getEntry } from 'astro:content';
+import Base from '../layouts/Base.astro';
+import BarreDemo from './blocks/BarreDemo.astro';
+import Decideurs from './blocks/Decideurs.astro';
+import Demande from './blocks/Demande.astro';
+import Deploiement from './blocks/Deploiement.astro';
+import Faq from './blocks/Faq.astro';
+import Fonctionnement from './blocks/Fonctionnement.astro';
+import Hero from './blocks/Hero.astro';
+import Preuve from './blocks/Preuve.astro';
+import Probleme from './blocks/Probleme.astro';
+import SiteFooter from './blocks/SiteFooter.astro';
+import SiteHeader from './blocks/SiteHeader.astro';
+import Tarifs from './blocks/Tarifs.astro';
+import Temoignage from './blocks/Temoignage.astro';
+import ModaleProjet from './islands/ModaleProjet.astro';
+
+interface Props {
+  variante?: 'salon';
+}
+const { variante } = Astro.props;
+const p = (await getEntry('page', 'accueil'))!.data;
+const site = Astro.site!;
+
+// ADR-006 : WebPage et FAQPage seulement, depuis les mêmes contenus que le HTML.
+const jsonLd = {
+  '@context': 'https://schema.org',
+  '@graph': [
+    {
+      '@type': 'WebPage',
+      '@id': new URL('/', site).href,
+      url: new URL('/', site).href,
+      name: p.seo.titre,
+      description: p.seo.description,
+      inLanguage: 'fr-FR',
+    },
+    {
+      '@type': 'FAQPage',
+      mainEntity: p.faq.questions.map((q) => ({
+        '@type': 'Question',
+        name: q.question,
+        acceptedAnswer: { '@type': 'Answer', text: q.reponse },
+      })),
+    },
+  ],
+};
+---
+
+<Base noindex={variante === 'salon'} canonique="/">
+  <script slot="head" type="application/ld+json" set:html={JSON.stringify(jsonLd)} />
+  <SiteHeader nav={p.nav} general={p.general} />
+  <main id="contenu" tabindex="-1">
+    <div class="cadre-panneau cadre-panneau--hero">
+      <Hero
+        hero={p.hero}
+        salon={variante === 'salon' ? p.salon : undefined}
+        clientsDemo={p.demo.resultat.clients}
+      />
+    </div>
+    <Preuve preuve={p.preuve} />
+    <Probleme probleme={p.probleme} />
+    <Fonctionnement fonctionnement={p.fonctionnement} demo={p.demo} />
+    <Temoignage temoignage={p.temoignage} />
+    <Decideurs decideurs={p.decideurs} general={p.general} />
+    <Deploiement deploiement={p.deploiement} general={p.general} />
+    <Tarifs tarifs={p.tarifs} />
+    <Faq faq={p.faq} />
+    <Demande demande={p.demande} />
+  </main>
+  <SiteFooter pied={p.pied} />
+  <BarreDemo texte={p.nav.demoMobile} />
+  <ModaleProjet modale={p.modale} />
+</Base>
+
+<script>
+  import '../scripts/motion';
+</script>

@@ -1,0 +1,452 @@
+# Textes de la page de lancement.
+# Source : doc « Ostral — copie de la page de lancement » (7 déc. 2026). Les limites sont dans src/content.config.ts.
+accueil:
+  seo:
+    titre: Traçabilité et rappel de lots agroalimentaire | Ostral
+    description: Retracez un lot de la matière première au client en quelques minutes. Logiciel de traçabilité et de rappel pour les PME agroalimentaires.
+    partageTitre: Un rappel de lots en 20 minutes, pas en deux jours
+    partageDescription: Retracez un lot de la matière première au client en quelques minutes, et préparez votre dossier de rappel.
+    partageAlt: "Écran d'Ostral : un lot retracé de son fournisseur jusqu'à trois clients."
+
+  general:
+    evitement: Aller au contenu
+    accueil: Ostral, accueil
+    navigation: Sections
+    menu: Menu
+    pause: Mettre les animations en pause
+    relancer: Relancer les animations
+
+  nav:
+    liens:
+      - { texte: Comment ça marche, ancre: '#comment' }
+      - { texte: Témoignage, ancre: '#temoignage' }
+      - { texte: Sécurité, ancre: '#securite' }
+      - { texte: Tarifs, ancre: '#tarifs' }
+      - { texte: Questions, ancre: '#questions' }
+    connexion: Se connecter
+    demo: Demander une démo
+    demoMobile: Démo de 20 min
+
+  hero:
+    surtitreBadge: Nouveau
+    surtitre: Traçabilité et rappel
+    titre: Un rappel de lots en 20 minutes, pas en deux jours.
+    chapo: Ostral relie vos réceptions, vos fabrications et vos expéditions. Quand un lot pose problème, vous savez en quelques minutes qui a reçu quoi.
+    boutonPrincipal: Demander une démo
+    boutonSecondaire: Retracer un lot d'essai
+    sousBoutons: 20 minutes en visio, avec quelqu'un qui connaît l'IFS.
+    preuves:
+      - { chiffre: '140', texte: sites de production équipés }
+      - { chiffre: '300', texte: audits IFS et BRCGS passés }
+    ecran:
+      alt: "Écran d'Ostral : un lot retracé de son fournisseur jusqu'à trois clients."
+      fil: Traçabilité
+      page: Retracer un lot
+      client: Conserverie Arvelin
+      initiales: HG
+      lot: Lot F-112-0318
+      lotDetail: · Sel fin, fournisseur F-112
+      colonnes: [Fournisseur, 4 lots de fabrication, 3 clients concernés · 1 240 unités]
+      signale: Lot signalé
+      fournisseur: Saline Morlenc
+      fournisseurDetail: Sel fin · 250 kg
+      lots:
+        - { nom: L-26-0412, valeur: 410 u. }
+        - { nom: L-26-0415, valeur: 380 u. }
+        - { nom: L-26-0419, valeur: 300 u. }
+        - { nom: L-26-0421, valeur: 150 u. }
+      clients:
+        - { nom: Centrale Ardoise, valeur: 370 u. }
+        - { nom: Grossiste Halbran, valeur: 540 u. }
+        - { nom: Maison Quérel, valeur: 330 u. }
+      statut: Chaîne complète · retracée en 4 min 12 s
+      action: Préparer le dossier de rappel
+
+  salon:
+    surtitre: Vu sur notre stand
+    titre: Le rappel en 20 minutes, vu sur notre stand
+    chapo: "Reprenez là où la démo s'est arrêtée : 20 minutes en visio, sur un produit de votre métier."
+    boutonPrincipal: Réserver la suite
+
+  preuve:
+    etiquette: Ils retracent leurs lots avec Ostral
+    logos:
+      [
+        ARVELIN,
+        Maison Lannec,
+        vauclair,
+        BRÉHAL & FILS,
+        Laiterie du Gué,
+        kerlan·traiteur,
+        ODET,
+        Salaisons Morvan,
+        Ardan,
+        VARADES,
+        Biscuits Penhir,
+        Fromagerie Ilur,
+      ]
+    chiffres:
+      - { chiffre: '140', texte: sites de production équipés, en France et en Belgique }
+      - { chiffre: 94 %, texte: des clients renouvellent chaque année }
+      - {
+          chiffre: '0',
+          texte: certification perdue sur un point de traçabilité,
+          en plus de 300 audits,
+        }
+
+  probleme:
+    titre: Un lot douteux, et deux jours de recherches
+    moment: Vendredi, 16 h
+    scenario: Un fournisseur vous signale un lot d'épices contaminé. Il faut savoir dans quels produits il est entré, quels lots en sont sortis et quels clients les ont reçus. Les réponses sont dans trois classeurs, deux tableurs et la mémoire d'un chef d'équipe en congé.
+    faits:
+      - icone: horloge
+        titre: 4 heures en audit
+        texte: L'IFS Food vous laisse quatre heures au plus pour retracer un lot, de la matière première au client. La traçabilité y est une exigence KO.
+      - icone: document
+        titre: Un rappel se déclare
+        texte: Tout rappel doit être déclaré sur RappelConso dès sa mise en œuvre, avec les produits, les lots et les quantités vendues.
+      - icone: entrepot
+        titre: Pendant que vous cherchez
+        texte: Les produits restent en rayon. Et faute de savoir précisément, vous rappelez plus large, par précaution.
+    sources: 'Sources : référentiel IFS Food version 8, exigences 4.18.1 à 4.18.3 ; Pro RappelConso, informations à déclarer depuis mars 2026.'
+
+  fonctionnement:
+    surtitre: Comment ça marche
+    titre: Un numéro de lot, toute la chaîne
+    etapesLibelle: Étapes
+    etapes:
+      - etiquette: Étape 1
+        court: Saisir
+        titre: Chaque mouvement est saisi là où il a lieu
+        texte: Réception scannée sur la tablette du quai, fabrication déclarée en fin de lot, expédition reliée au bon de livraison ou importée de votre ERP.
+      - etiquette: Étape 2
+        court: Retracer
+        titre: Vous tapez un numéro de lot
+        texte: Ostral remonte jusqu'aux matières premières et descend jusqu'aux clients, quantités comprises. Le bilan matière se fait en même temps.
+      - etiquette: Étape 3
+        court: Rappeler
+        titre: Le dossier de rappel est prêt
+        texte: Clients concernés, quantités livrées, contacts, et les informations à déclarer sur RappelConso, rassemblées sur une page à exporter.
+    lancer: Retracer un lot d'essai
+
+  demo:
+    region: Démo jouable
+    mention: Démo avec des données fictives.
+    barres:
+      saisie: Tablette du quai · Réception
+      trace: Traçabilité · Retracer un lot
+      dossier: Traçabilité · Dossier de rappel
+    saisie:
+      alt: 'Tablette du quai : le lot F-112-0318 de sel fin est scanné à la réception.'
+      quai: Réception · Quai 2
+      heure: '07:42'
+      lot: F-112-0318
+      produit: Sel fin · Saline Morlenc
+      poids: 250 kg
+      valider: Valider la réception
+      suivant: Étape suivante
+    ouverture:
+      titre: Retracez un lot, comme en vrai
+      consigne: Votre fournisseur de sel vient de signaler le lot F-112-0318. Retrouvez où il est allé.
+      alerte: 'Lot signalé : F-112-0318'
+      alerteDetail: Sel fin · Saline Morlenc · 250 kg reçus
+      bouton: Retracer le lot F-112-0318
+    recherche:
+      statut: Recherche dans les réceptions, les fabrications et les expéditions…
+    resultat:
+      titre: La chaîne du lot F-112-0318
+      statut: 'Chaîne complète : 1 fournisseur, 4 lots de fabrication, 3 clients'
+      aide: Cliquez sur un maillon pour voir ses quantités.
+      colonnes: [Lot signalé, Lots de fabrication, Clients]
+      source: { nom: F-112-0318, valeur: 250 kg, detail: Sel fin · Saline Morlenc }
+      lots:
+        - {
+            nom: L-26-0412,
+            valeur: 410 u.,
+            produit: Rillettes de porc 220 g,
+            unites: '410',
+            clients: 2 clients livrés,
+          }
+        - {
+            nom: L-26-0415,
+            valeur: 380 u.,
+            produit: Pâté de campagne 180 g,
+            unites: '380',
+            clients: 1 client livré,
+          }
+        - {
+            nom: L-26-0419,
+            valeur: 300 u.,
+            produit: Rillettes de canard 220 g,
+            unites: '300',
+            clients: 2 clients livrés,
+          }
+        - {
+            nom: L-26-0421,
+            valeur: 150 u.,
+            produit: Terrine forestière 180 g,
+            unites: '150',
+            clients: 1 client livré,
+          }
+      clients:
+        - {
+            nom: Centrale Ardoise,
+            valeur: 370 u.,
+            detail: Grande distribution,
+            lots: 'L-26-0412, L-26-0419',
+            unites: '370',
+          }
+        - {
+            nom: Grossiste Halbran,
+            valeur: 540 u.,
+            detail: Restauration,
+            lots: 'L-26-0412, L-26-0415',
+            unites: '540',
+          }
+        - {
+            nom: Maison Quérel,
+            valeur: 330 u.,
+            detail: Épiceries fines,
+            lots: 'L-26-0419, L-26-0421',
+            unites: '330',
+          }
+      fiche: Lot de fabrication
+      unites: unités
+      fermerFiche: Fermer la fiche
+      bilanTitre: Bilan matière
+      bilan: 250 kg reçus = 17,6 kg utilisés + 232,4 kg en stock
+      ecart: écart 0 kg
+      bouton: Préparer le dossier de rappel
+    dossier:
+      titre: Dossier de rappel · lot F-112-0318
+      resume: 3 clients à prévenir · 1 240 unités · informations pour RappelConso prêtes à copier
+      colonnes: [Client, Lots reçus, Unités]
+      rappelConsoTitre: Informations pour RappelConso
+      rappelConso:
+        - Rillettes de porc 220 g · L-26-0412 · 410 u.
+        - Pâté de campagne 180 g · L-26-0415 · 380 u.
+        - Rillettes de canard 220 g · L-26-0419 · 300 u.
+        - Terrine forestière 180 g · L-26-0421 · 150 u.
+      declaration: La déclaration se fait par vous, sur le site officiel.
+      copier: Copier les informations
+      copie: Copié
+      copieEchec: 'Copie impossible : le texte est sélectionné, copiez-le au clavier.'
+      terminer: Terminer
+    fin:
+      titre: Le même rappel, sur vos produits ?
+      demo: Demander une démo
+      recommencer: Recommencer
+
+  temoignage:
+    photoAlt: "Hélène Garnier en blouse et charlotte dans l'atelier de la Conserverie Arvelin, une tablette à la main"
+    titre: « On savait en 20 minutes. Avant, il fallait la journée. »
+    citation: En mars, notre fournisseur de sel nous a signalé un lot non conforme. En 20 minutes, on savait que quatre de nos lots étaient concernés et lesquels de nos neuf clients les avaient reçus. Avant, il m'aurait fallu la journée, et j'aurais tout rappelé par précaution.
+    nom: Hélène Garnier
+    fonction: responsable qualité, Conserverie Arvelin, 85 salariés
+    chiffres:
+      - { chiffre: 20 min, texte: 'pour retracer le lot, contre une journée' }
+      - { chiffre: 4 lots, texte: rappelés au lieu de la semaine de production }
+      - { chiffre: 9 clients, texte: 'prévenus, aucun appel inutile' }
+
+  decideurs:
+    titre: Ce que chacun y gagne
+    qualite:
+      etiquette: Qualité
+      titre: Votre test de traçabilité en 10 minutes
+      texte: "Le test annuel exigé par l'IFS se lance comme un vrai rappel. Nettoyage, réceptions, non-conformités et températures sont au même endroit : le jour de l'audit, vous montrez un écran."
+      illustration:
+        titre: Test de traçabilité 2026
+        badge: IFS Food v8
+        etapes: [Amont retracé, Aval retracé, Bilan matière · écart 0 kg]
+        fin: Prêt pour l'audit
+    direction:
+      etiquette: Direction
+      titre: Rappeler quatre lots, pas une semaine
+      texte: Un lot retracé au plus près, c'est moins de produits rappelés et moins d'heures perdues. Le prix se fixe par site et par mois, formation comprise.
+      illustration:
+        avant: 'Sans traçabilité précise : la semaine'
+        apres: 'Avec Ostral : 4 lots'
+        jours: [L, M, M, J, V]
+        legende: lot rappelé
+    informatique:
+      etiquette: Informatique
+      titre: Rien à installer sur vos serveurs
+      texte: Application web et tablettes, hébergée en France. Connexion à votre ERP par import de fichiers ou par API, accès par rôle, journal de chaque action.
+      illustration:
+        erp: Votre ERP
+        statut: Synchronisé · import planifié
+        badges: [API, Hébergé en France]
+    transmettre: Transmettre cette page à ma direction
+
+  deploiement:
+    titre: En place en quatre semaines, sans arrêter les lignes
+    semaines:
+      - {
+          titre: Semaine 1,
+          texte: 'Vos produits, recettes et fournisseurs importés depuis vos fichiers.',
+        }
+      - {
+          titre: Semaine 2,
+          texte: 'Une heure de formation par équipe, en atelier, sur vos tablettes.',
+        }
+      - {
+          titre: Semaine 3,
+          texte: 'Une ligne en réel, et un premier test de traçabilité ensemble.',
+        }
+      - { titre: Semaine 4, texte: "Tout le site. Vos classeurs peuvent rejoindre l'archive." }
+    securite:
+      titre: Vos données restent les vôtres
+      points:
+        - { icone: lieu, texte: 'Hébergement en France, séparé de ce site.' }
+        - { icone: recommencer, texte: 'Sauvegarde chaque nuit, conservée 30 jours.' }
+        - {
+            icone: cadenas,
+            texte: "Accès par rôle : l'opérateur saisit, la qualité valide, la direction consulte.",
+          }
+        - {
+            icone: modifier,
+            texte: "Chaque saisie est datée et signée, et aucune ne s'efface : un auditeur voit qui a fait quoi, et quand.",
+          }
+        - { icone: telecharger, texte: 'Export complet de vos données à tout moment, sans frais.' }
+      lien: Demander notre questionnaire de sécurité
+    integrations:
+      titre: Ostral se branche à votre ERP, il ne le remplace pas
+      texte: Import de fichiers planifié ou API. Déjà connecté aux ERP les plus courants de l'agroalimentaire ; pour les autres, un export de fichier suffit.
+      schema:
+        erp: Votre ERP
+        donnees: [articles, expéditions]
+        couloirs: [Import planifié, API]
+        statut: Synchronisé
+        badges: [Journal de chaque action, Accès par rôle]
+
+  tarifs:
+    titre: Ce que ça coûte
+    aPartirDe: À partir de
+    prix: 290
+    devise: €
+    taxe: HT
+    unite: par site de production et par mois, module Traçabilité et rappel
+    bouton: Demander une démo
+    inclusTitre: Compris dans le prix
+    inclus:
+      - Installation et formation des équipes
+      - Mises à jour
+      - Hébergement et sauvegardes
+      - Support en français, du lundi au vendredi, 8 h – 18 h
+    variationTitre: Ce qui fait varier le prix
+    variation:
+      - Le nombre de sites
+      - Les modules choisis (Maîtrise sanitaire, Températures)
+      - Le nombre de capteurs
+    groupes: 'Plus de cinq sites : un devis établi avec vous.'
+
+  faq:
+    titre: Les questions qu'on nous pose en démo
+    questions:
+      - question: Pourquoi pas d'essai gratuit ?
+        reponse: "Parce qu'Ostral travaille sur vos lots, vos recettes et parfois vos capteurs : un essai vide ne vous montrerait rien. La démo de 20 minutes se fait sur un produit de votre métier, et la démo jouable de cette page vous fait retracer un lot d'essai, sans inscription."
+      - question: Combien de temps pour être opérationnel ?
+        reponse: Quatre semaines pour un site, formation comprise. Le premier test de traçabilité se fait avec vous en troisième semaine.
+      - question: Nos opérateurs ne sont pas à l'aise avec les écrans.
+        reponse: La saisie se fait sur tablette, en grands boutons, en trois touches. La formation a lieu en atelier, sur leur poste, une heure par équipe.
+      - question: Et si le réseau coupe en atelier ?
+        reponse: Les saisies sont gardées sur la tablette et envoyées au retour du réseau. Rien n'est perdu.
+      - question: Ostral remplace-t-il notre ERP ?
+        reponse: Non. Il s'y connecte, par import de fichiers ou par API, pour récupérer les expéditions et les références.
+      - question: Ostral déclare-t-il le rappel sur RappelConso à notre place ?
+        reponse: "Non. La déclaration reste faite par vous, sur le site officiel. Ostral rassemble sur une page les informations qu'elle demande : produits, lots, quantités vendues, clients."
+      - question: Nous ne sommes pas certifiés IFS ou BRCGS.
+        reponse: "Ostral vous sert quand même : la traçabilité est une obligation légale pour tout le secteur, et un rappel se déclare dans tous les cas. Un client sur trois s'est certifié ensuite."
+      - question: 'Restaurant, cantine, boucherie : Ostral est-il fait pour nous ?'
+        reponse: Non, et nous préférons le dire tout de suite. Ostral est conçu pour les ateliers de production de 10 à 250 salariés. Pour votre activité, un outil plus simple fera le travail, pour moins cher.
+
+  demande:
+    titre: Voyez un rappel complet en 20 minutes
+    chapo: "Une démo en visio avec un spécialiste de l'agroalimentaire, sur un produit de votre métier. Pas de présentation générale : vous posez vos questions d'audit."
+    choisir: Choisir…
+    champs:
+      activite:
+        libelle: Votre activité
+        manquant: Choisissez votre activité.
+        options:
+          - { valeur: conserverie, texte: Conserverie }
+          - { valeur: charcuterie, texte: 'Charcuterie, traiteur' }
+          - { valeur: laiterie, texte: 'Laiterie, fromagerie' }
+          - { valeur: biscuiterie, texte: 'Biscuiterie, boulangerie industrielle' }
+          - { valeur: autre, texte: Autre fabrication alimentaire }
+          - { valeur: resto, texte: Restaurant ou restauration collective }
+          - { valeur: commerce, texte: Commerce de bouche }
+      effectif:
+        libelle: Effectif du site
+        manquant: Indiquez l'effectif du site.
+        options:
+          - { valeur: lt10, texte: Moins de 10 }
+          - { valeur: 10-49, texte: 10 à 49 }
+          - { valeur: 50-250, texte: 50 à 250 }
+          - { valeur: gt250, texte: Plus de 250 }
+      sites:
+        libelle: Nombre de sites
+        manquant: Indiquez le nombre de sites.
+        options:
+          - { valeur: '1', texte: '1' }
+          - { valeur: 2-5, texte: 2 à 5 }
+          - { valeur: gt5, texte: Plus de 5 }
+      email:
+        libelle: Email professionnel
+        exemple: prenom@entreprise.fr
+        manquant: Indiquez une adresse professionnelle, par exemple prenom@entreprise.fr.
+        invalide: Indiquez une adresse professionnelle, par exemple prenom@entreprise.fr.
+    resumeErreurs: 'Vérifiez ces champs :'
+    bouton: Choisir un créneau
+    sousBouton: Vous choisissez votre créneau à l'écran suivant. Aucun engagement.
+    grandCompte: Pour plus de cinq sites, un responsable grands comptes prépare la démo avec vous.
+    horsCible:
+      titre: Ostral n'est sans doute pas fait pour vous
+      texte: Ostral est conçu pour les ateliers de production de 10 à 250 salariés. Pour un restaurant, une cantine ou un commerce, un outil plus simple fera le travail, pour moins cher.
+      lien: Une question malgré tout ? Écrivez-nous
+    mention: Nous utilisons ces réponses pour préparer la démo, rien d'autre.
+    confidentialite: Confidentialité
+    sansJs: "Ce formulaire est une démonstration : rien n'est envoyé. Ostral est un projet d'étude, présenté sur la page dédiée."
+    sansJsLien: Lire la présentation du projet
+
+  pied:
+    colonnes:
+      - titre: Sur cette page
+        liens:
+          - { texte: Comment ça marche, href: '#comment' }
+          - { texte: Démo jouable, href: '#demo-jouable' }
+          - { texte: Témoignage, href: '#temoignage' }
+          - { texte: Sécurité, href: '#securite' }
+          - { texte: Tarifs, href: '#tarifs' }
+          - { texte: Questions, href: '#questions' }
+      - titre: Le logiciel
+        liens:
+          - { texte: Traçabilité et rappel, href: '#comment' }
+          - { texte: Maîtrise sanitaire, modale: true }
+          - { texte: Températures, modale: true }
+          - { texte: Se connecter, modale: true }
+      - titre: Nous joindre
+        liens:
+          - { texte: Demander une démo, href: '#demo' }
+          - { texte: Contact, modale: true }
+          - { texte: Questionnaire de sécurité, modale: true }
+    informationsTitre: Informations
+    informations:
+      - { texte: Mentions légales, href: /mentions-legales/ }
+      - { texte: Confidentialité, href: /confidentialite/ }
+    presentation: Ostral, logiciel de maîtrise sanitaire et de traçabilité pour l'industrie agroalimentaire. Nantes.
+    projetEtude: "Projet d'étude Lemniscate : Ostral, ses clients et ses chiffres sont fictifs. Photos générées par IA."
+
+  modale:
+    surtitre: Projet d'étude
+    titre: Ostral n'existe pas. Ce site, si.
+    contexteFormulaire: "Votre demande n'a pas été envoyée : aucune donnée n'est enregistrée."
+    contexteLien: Ce lien mène vers un service qui n'existe pas.
+    texte: 'Lemniscate, studio de design et de développement web, a imaginé Ostral et conçu ce site de bout en bout : stratégie, identité, maquettes et code. Les clients, les chiffres et les témoignages sont fictifs.'
+    etude: Voir l'étude de cas
+    etudeHref: https://lemniscate.studio/travaux/ostral/?utm_source=ostral&utm_medium=modale
+    contact: Parler de mon projet à Lemniscate
+    contactHref: https://lemniscate.studio/contact/?utm_source=ostral&utm_medium=modale
+    fermer: Continuer la visite
+    fermerIcone: Fermer
+    retour: Revenir à la page Ostral

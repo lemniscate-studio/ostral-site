@@ -1,0 +1,141 @@
+---
+import type { CollectionEntry } from 'astro:content';
+import { liens, livraisonsDepuis } from '../../lib/chaine';
+import Bouton from '../ui/Bouton.astro';
+import Icone from '../ui/Icone.astro';
+import Symbole from '../ui/Symbole.astro';
+
+type Data = CollectionEntry<'page'>['data'];
+interface Props {
+  hero: Data['hero'];
+  salon?: Data['salon'];
+  clientsDemo: { lots: string }[];
+}
+const { hero, salon, clientsDemo } = Astro.props;
+const e = hero.ecran;
+const titre = salon?.titre ?? hero.titre;
+const chapo = salon?.chapo ?? hero.chapo;
+const bouton = salon?.boutonPrincipal ?? hero.boutonPrincipal;
+
+// Géométrie partagée avec .chaine-hero (hero.css) : colonnes de 220 px, cartes de 40 px, écart de 16 px.
+const geo = { largeur: 900, colonne: 220, carte: 40, ecart: 16 };
+const schema = liens(
+  e.lots.length,
+  e.clients.length,
+  livraisonsDepuis(
+    e.lots.map((l) => l.nom),
+    clientsDemo,
+  ),
+  geo,
+);
+---
+
+<section
+  class="hero panneau panneau--grille"
+  aria-labelledby="hero-titre"
+  data-variante={salon ? 'salon' : undefined}
+>
+  <div class="hero__intro wrapper">
+    <p class="hero__surtitre etiquette">
+      {salon ? (
+        salon.surtitre
+      ) : (
+        <>
+          <span>{hero.surtitreBadge}</span>
+          {hero.surtitre}
+        </>
+      )}
+    </p>
+    <h1 id="hero-titre" class="hero__titre">
+      {titre}
+    </h1>
+    <p class="hero__chapo chapo">{chapo}</p>
+    <div class="hero__actions cluster">
+      <Bouton href="#demo" variante="vert" large>
+        {bouton}
+        <Icone nom="fleche-droite" />
+      </Bouton>
+      <Bouton href="#demo-jouable" variante="contour" large data-demo-lancer>
+        <Icone nom="lecture" />
+        {hero.boutonSecondaire}
+      </Bouton>
+    </div>
+    <p class="petit hero__note">{hero.sousBoutons}</p>
+    <p class="petit hero__preuves cluster">
+      {hero.preuves.map((p) => (
+        <span>
+          <strong>{p.chiffre}</strong> {p.texte}
+        </span>
+      ))}
+    </p>
+  </div>
+
+  <div class="hero__ecran ecran" role="img" aria-label={e.alt}>
+    <div class="ecran__barre">
+      <span class="ecran__fil">
+        <Symbole />
+        {e.fil} <span aria-hidden="true">›</span> <strong>{e.page}</strong>
+      </span>
+      <span class="ecran__client">
+        {e.client}
+        <span class="ecran__avatar">{e.initiales}</span>
+      </span>
+    </div>
+    <div class="ecran__corps">
+      <p class="ecran__recherche">
+        <Icone nom="recherche" />
+        <strong>{e.lot}</strong> <span>{e.lotDetail}</span>
+      </p>
+      <div class="chaine-hero">
+        <svg
+          class="chaine-hero__liens"
+          viewBox={`0 0 ${geo.largeur} ${schema.hauteur}`}
+          fill="none"
+          aria-hidden="true"
+        >
+          {schema.traces.map((d) => (
+            <path d={d} />
+          ))}
+        </svg>
+        <p class="etiquette">{e.colonnes[0]}</p>
+        <p class="etiquette">{e.colonnes[1]}</p>
+        <p class="etiquette">{e.colonnes[2]}</p>
+        <div class="chaine-hero__col">
+          <div class="chaine-hero__source">
+            <span class="chaine-hero__alerte">
+              <Icone nom="alerte" />
+              {e.signale}
+            </span>
+            <strong>{e.fournisseur}</strong>
+            <span>{e.fournisseurDetail}</span>
+          </div>
+        </div>
+        <ul role="list" class="chaine-hero__col">
+          {e.lots.map((m) => (
+            <li class="puce-maillon">
+              {m.nom}
+              <span>{m.valeur}</span>
+            </li>
+          ))}
+        </ul>
+        <ul role="list" class="chaine-hero__col">
+          {e.clients.map((m) => (
+            <li class="puce-maillon">
+              {m.nom}
+              <span>{m.valeur}</span>
+            </li>
+          ))}
+        </ul>
+      </div>
+      <div class="ecran__pied">
+        <span class="ecran__statut">
+          <span class="pastille-ok">
+            <Icone nom="coche" />
+          </span>
+          {e.statut}
+        </span>
+        <span class="ecran__action">{e.action}</span>
+      </div>
+    </div>
+  </div>
+</section>

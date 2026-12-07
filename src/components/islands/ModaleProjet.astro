@@ -1,0 +1,24 @@
+---
+import type { CollectionEntry } from 'astro:content';
+import ProjetEtude from '../blocks/ProjetEtude.astro';
+
+interface Props {
+  modale: CollectionEntry<'page'>['data']['modale'];
+}
+---
+
+<dialog id="projet-etude" class="modale" aria-labelledby="projet-etude-titre" data-contexte="lien">
+  <ProjetEtude modale={Astro.props.modale} titreId="projet-etude-titre" />
+</dialog>
+
+<script>
+  import { ouvrirModale } from '../../scripts/modale';
+
+  // Spec §6.3 : chaque déclencheur est un lien vers /projet-etude/, intercepté ici.
+  document.addEventListener('click', (e) => {
+    const lien = (e.target as Element).closest<HTMLAnchorElement>('a[data-modale="projet-etude"]');
+    if (!lien || e.metaKey || e.ctrlKey || e.shiftKey) return;
+    e.preventDefault();
+    ouvrirModale('lien');
+  });
+</script>

@@ -6,6 +6,7 @@ export default defineConfig({
   output: 'static',
   trailingSlash: 'always',
   build: { inlineStylesheets: 'auto' },
+  devToolbar: { enabled: false },
   // CSP `script-src 'self'` (§8.5) : aucun script en ligne, Astro sort même les petits en fichiers.
   vite: { build: { assetsInlineLimit: 0 } },
 });

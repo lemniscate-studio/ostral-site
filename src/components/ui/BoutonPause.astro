@@ -1,0 +1,22 @@
+---
+// Bouton pause des illustrations en boucle (WCAG 2.2.2, spec §7) : il agit sur le [data-boucle] qui le contient.
+// Masqué sans JS (rien ne s'anime alors) et, en CSS, en mouvement réduit.
+import Icone from './Icone.astro';
+
+interface Props {
+  pause: string;
+  relancer: string;
+}
+const { pause, relancer } = Astro.props;
+---
+
+<button type="button" class="bouton-pause" data-bouton-pause hidden>
+  <span data-etat="lecture">
+    <Icone nom="pause" />
+    {pause}
+  </span>
+  <span data-etat="pause">
+    <Icone nom="lecture" />
+    {relancer}
+  </span>
+</button>

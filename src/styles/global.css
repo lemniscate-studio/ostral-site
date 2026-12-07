@@ -1,0 +1,75 @@
+html {
+  color-scheme: light;
+  scroll-behavior: smooth;
+
+  /* En-tête fixe (logo 44 px + marges) au-dessus des ancres. */
+  scroll-padding-block-start: calc(var(--space-xs) + 2 * var(--space-s) + 44px + var(--space-l));
+}
+
+@media (prefers-color-scheme: dark) {
+  html:not([data-theme='clair']) {
+    color-scheme: dark;
+  }
+}
+
+[data-theme='sombre'] {
+  color-scheme: dark;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+}
+
+html:has(dialog[open]) {
+  overflow: hidden;
+}
+
+body {
+  background: var(--color-fond);
+  color: var(--color-texte);
+  font-family: var(--font-texte);
+  font-size: var(--step-0);
+  line-height: var(--leading-corps);
+  -webkit-font-smoothing: antialiased;
+}
+
+h1,
+h2,
+h3 {
+  font-family: var(--font-titre);
+  font-weight: var(--font-weight-semibold);
+}
+
+h2 {
+  font-size: var(--step-3);
+  line-height: var(--leading-titre);
+  letter-spacing: var(--tracking-titre);
+}
+
+h3 {
+  font-size: var(--step-1);
+  line-height: var(--leading-carte);
+  letter-spacing: var(--tracking-carte);
+}
+
+a {
+  color: var(--color-accent-texte);
+  text-underline-offset: 0.2em;
+}
+
+strong,
+b {
+  font-weight: var(--font-weight-semibold);
+}
+
+:focus-visible {
+  outline: 2px solid currentcolor;
+  outline-offset: 2px;
+}
+
+::selection {
+  background: var(--color-vert);
+  color: var(--color-encre);
+}

@@ -1,0 +1,26 @@
+---
+import type { CollectionEntry } from 'astro:content';
+import Icone from '../ui/Icone.astro';
+
+interface Props {
+  faq: CollectionEntry<'page'>['data']['faq'];
+}
+const { faq } = Astro.props;
+---
+
+<section id="questions" class="faq" aria-labelledby="faq-titre">
+  <div class="wrapper faq__grille">
+    <h2 id="faq-titre">{faq.titre}</h2>
+    <div class="faq__liste" data-reveal>
+      {faq.questions.map((q, i) => (
+        <details name="faq" open={i === 0}>
+          <summary class="titre-carte">
+            {q.question}
+            <Icone nom="plus" />
+          </summary>
+          <p class="color-appui">{q.reponse}</p>
+        </details>
+      ))}
+    </div>
+  </div>
+</section>

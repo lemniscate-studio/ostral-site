@@ -1,0 +1,16 @@
+---
+// Logotype (symbole + « ostral »), en currentColor ; segment vert réglable par --logo-segment.
+// Décoratif : le nom accessible est porté par le lien ou le texte qui l'entoure.
+import svg from '../../assets/brand/logo.svg?raw';
+
+interface Props {
+  class?: string;
+}
+const { class: classe = '' } = Astro.props;
+const html = svg.replace(
+  '<svg ',
+  `<svg class="logo ${classe}" aria-hidden="true" focusable="false" `,
+);
+---
+
+<Fragment set:html={html} />

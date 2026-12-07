@@ -1,0 +1,136 @@
+---
+import type { CollectionEntry } from 'astro:content';
+import BoutonPause from '../ui/BoutonPause.astro';
+import Icone from '../ui/Icone.astro';
+import LienModale from '../ui/LienModale.astro';
+import Symbole from '../ui/Symbole.astro';
+
+interface Props {
+  decideurs: CollectionEntry<'page'>['data']['decideurs'];
+  general: CollectionEntry<'page'>['data']['general'];
+}
+const { decideurs: d, general } = Astro.props;
+const q = d.qualite.illustration;
+const dir = d.direction.illustration;
+const it = d.informatique.illustration;
+// Semaine de production : 5 jours × 10 lots ; seuls ces lots sont rappelés avec Ostral (maquette).
+const rappeles = new Set(['1-2', '1-3', '1-6', '2-4']);
+---
+
+<section class="decideurs" aria-labelledby="decideurs-titre" data-boucle>
+  <div class="wrapper">
+    <div class="decideurs__tete">
+      <h2 id="decideurs-titre">{d.titre}</h2>
+      <BoutonPause pause={general.pause} relancer={general.relancer} />
+    </div>
+    <div class="decideurs__cartes grid" data-reveal>
+      <article class="carte">
+        <div class="illustration" aria-hidden="true" data-anime>
+          <div class="flottant illustration__test">
+            <p class="illustration__tete">
+              <strong>{q.titre}</strong>
+              <span>{q.badge}</span>
+            </p>
+            <span class="illustration__barre">
+              <span></span>
+            </span>
+            <ul role="list">
+              {q.etapes.map((e: string) => (
+                <li>
+                  <span class="pastille-ok">
+                    <Icone nom="coche" />
+                  </span>
+                  {e}
+                </li>
+              ))}
+            </ul>
+          </div>
+          <span class="flottant illustration__pret">
+            <span class="pastille-ok">
+              <Icone nom="coche" />
+            </span>
+            {q.fin}
+          </span>
+        </div>
+        <div class="carte__texte">
+          <p class="etiquette color-accent">{d.qualite.etiquette}</p>
+          <h3>{d.qualite.titre}</h3>
+          <p class="color-doux">{d.qualite.texte}</p>
+        </div>
+      </article>
+
+      <article class="carte">
+        <div class="illustration" aria-hidden="true" data-anime>
+          <div class="flottant illustration__semaine">
+            <p class="illustration__bascule">
+              <strong>{dir.avant}</strong>
+              <strong>{dir.apres}</strong>
+            </p>
+            <div class="illustration__lots">
+              {dir.jours.map((j: string, ji: number) => (
+                <>
+                  <span>{j}</span>
+                  {Array.from({ length: 10 }, (_, li) => (
+                    <span
+                      class:list={['lot', rappeles.has(`${ji}-${li}`) && 'lot--rappele']}
+                      style={`--i: ${ji * 4 + li}`}
+                    />
+                  ))}
+                </>
+              ))}
+            </div>
+            <p class="illustration__legende">
+              <span class="lot lot--rappele"></span>
+              {dir.legende}
+            </p>
+          </div>
+        </div>
+        <div class="carte__texte">
+          <p class="etiquette color-accent">{d.direction.etiquette}</p>
+          <h3>{d.direction.titre}</h3>
+          <p class="color-doux">{d.direction.texte}</p>
+        </div>
+      </article>
+
+      <article class="carte">
+        <div class="illustration" aria-hidden="true" data-anime>
+          <div class="illustration__erp">
+            <div class="flottant illustration__systeme">
+              <strong>{it.erp}</strong>
+              <span></span>
+              <span></span>
+            </div>
+            <div class="illustration__flux">
+              <span></span>
+              <span></span>
+              <span></span>
+            </div>
+            <span class="illustration__ostral">
+              <Symbole />
+            </span>
+          </div>
+          <span class="flottant illustration__statut">
+            <span class="voyant"></span>
+            {it.statut}
+          </span>
+          <span class="cluster illustration__badges">
+            {it.badges.map((b: string) => (
+              <span class="flottant">{b}</span>
+            ))}
+          </span>
+        </div>
+        <div class="carte__texte">
+          <p class="etiquette color-accent">{d.informatique.etiquette}</p>
+          <h3>{d.informatique.titre}</h3>
+          <p class="color-doux">{d.informatique.texte}</p>
+        </div>
+      </article>
+    </div>
+    <p class="decideurs__transmettre">
+      <LienModale>
+        <Icone nom="email" />
+        {d.transmettre}
+      </LienModale>
+    </p>
+  </div>
+</section>

@@ -1,0 +1,16 @@
+---
+// Version sans JS de la modale (spec §6.3) : chaque déclencheur y mène quand le script ne tourne pas.
+import { getEntry } from 'astro:content';
+import ProjetEtude from '../components/blocks/ProjetEtude.astro';
+import SiteFooter from '../components/blocks/SiteFooter.astro';
+import Base from '../layouts/Base.astro';
+
+const { modale, pied } = (await getEntry('page', 'accueil'))!.data;
+---
+
+<Base titre={`${modale.titre} | Ostral`} description={modale.texte}>
+  <main id="contenu" class="page-projet wrapper">
+    <ProjetEtude modale={modale} titreId="projet-etude-titre" page />
+  </main>
+  <SiteFooter pied={pied} prefixe="/" />
+</Base>

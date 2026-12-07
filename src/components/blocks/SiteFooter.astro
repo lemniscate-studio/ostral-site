@@ -1,0 +1,71 @@
+---
+import type { CollectionEntry } from 'astro:content';
+import Icone from '../ui/Icone.astro';
+import LienModale from '../ui/LienModale.astro';
+import Logo from '../ui/Logo.astro';
+
+interface Props {
+  pied: CollectionEntry<'page'>['data']['pied'];
+  /** Sur les pages annexes, les ancres pointent vers l'accueil. */
+  prefixe?: string;
+}
+const { pied, prefixe = '' } = Astro.props;
+const href = (h?: string) => (h?.startsWith('#') ? `${prefixe}${h}` : h);
+---
+
+<div class="cadre-panneau cadre-panneau--pied">
+  <footer class="site-footer panneau">
+    {pied.colonnes.map((col, i) => (
+      <nav class="site-footer__case" aria-labelledby={`pied-${i}`}>
+        <p id={`pied-${i}`} class="site-footer__titre">
+          {col.titre}
+        </p>
+        <ul role="list">
+          {col.liens.map((l) => (
+            <li>
+              {l.modale ? (
+                <LienModale class="lien-fleche">
+                  {l.texte}
+                  <Icone nom="fleche-droite" />
+                </LienModale>
+              ) : (
+                <a
+                  class="lien-fleche"
+                  href={href(l.href)}
+                  data-demo-lancer={l.href === '#demo-jouable' ? '' : undefined}
+                >
+                  {l.texte}
+                  <Icone nom="fleche-droite" />
+                </a>
+              )}
+            </li>
+          ))}
+        </ul>
+      </nav>
+    ))}
+    <div class="site-footer__case site-footer__logotype">
+      <Logo />
+    </div>
+    <div class="site-footer__case site-footer__infos">
+      <nav aria-labelledby="pied-infos">
+        <p id="pied-infos" class="site-footer__titre">
+          {pied.informationsTitre}
+        </p>
+        <ul role="list">
+          {pied.informations.map((l) => (
+            <li>
+              <a class="lien-fleche" href={l.href}>
+                {l.texte}
+                <Icone nom="fleche-droite" />
+              </a>
+            </li>
+          ))}
+        </ul>
+      </nav>
+      <div class="site-footer__mentions">
+        <p>{pied.presentation}</p>
+        <p>{pied.projetEtude}</p>
+      </div>
+    </div>
+  </footer>
+</div>
