@@ -27,8 +27,11 @@
   transform-origin: left;
 }
 
+/* z-index : l'animation d'apparition fait de chaque semaine un contexte d'empilement ; le point n'y
+   passe au-dessus de la ligne (pseudo-éléments de .frise) que si la semaine elle-même y passe. */
 .frise__semaine {
   position: relative;
+  z-index: 1;
   padding-block-start: var(--space-l);
 }
 
@@ -331,12 +334,27 @@
     gap: 0;
   }
 
+  /* Vertical : la hauteur des semaines varie, la ligne est donc tracée par segments, chacun allant
+     du point de sa semaine à celui de la suivante (la dernière n'en a pas). */
   .frise::before,
   .frise::after {
-    inline-size: 2px;
-    block-size: calc(100% - 4.5rem);
+    display: none;
+  }
+
+  .frise__semaine:not(:last-child)::before,
+  .frise__semaine:not(:last-child)::after {
+    position: absolute;
+    inset-block-start: 8px;
     inset-inline-start: 7px;
+    inline-size: 2px;
+    block-size: 100%;
+    content: '';
+    background-color: var(--color-panneau-filet);
     transform-origin: top;
+  }
+
+  .frise__semaine:not(:last-child)::after {
+    background-color: var(--color-panneau-doux);
   }
 
   .frise__semaine {
@@ -385,9 +403,15 @@
       animation-range: cover calc(18% + var(--i) * 11.67%) cover calc(22% + var(--i) * 11.67%);
     }
 
+    /* Chaque segment se remplit entre l'apparition de sa semaine et celle de la suivante. */
     @media (width < 48em) {
-      .frise::after {
+      .frise__semaine::after {
         animation-name: progression-verticale;
+        animation-timing-function: linear;
+        animation-fill-mode: both;
+        animation-timeline: --frise;
+        animation-range: cover calc(18% + var(--i) * 11.67%) cover
+          calc(18% + (var(--i) + 1) * 11.67%);
       }
     }
   }
