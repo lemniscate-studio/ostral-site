@@ -1,0 +1,36 @@
+---
+import type { CollectionEntry } from 'astro:content';
+import Icone from '../ui/Icone.astro';
+
+interface Props {
+  probleme: CollectionEntry<'page'>['data']['probleme'];
+}
+const { probleme: p } = Astro.props;
+---
+
+<section class="probleme" aria-labelledby="probleme-titre">
+  <div class="wrapper">
+    <div class="probleme__tete">
+      <h2 id="probleme-titre">{p.titre}</h2>
+      <div>
+        <p class="probleme__moment petit">
+          <Icone nom="horloge" />
+          {p.moment}
+        </p>
+        <p class="probleme__scenario chapo color-appui">{p.scenario}</p>
+      </div>
+    </div>
+    <ol role="list" class="probleme__faits filets" data-reveal>
+      {p.faits.map((f) => (
+        <li>
+          <span class="probleme__icone">
+            <Icone nom={f.icone} />
+          </span>
+          <h3>{f.titre}</h3>
+          <p class="color-doux">{f.texte}</p>
+        </li>
+      ))}
+    </ol>
+    <p class="probleme__sources petit color-doux">{p.sources}</p>
+  </div>
+</section>

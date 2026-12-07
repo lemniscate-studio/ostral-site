@@ -1,0 +1,16 @@
+---
+// Anneau à 8 segments, en currentColor ; segment vert réglable par --logo-segment.
+import svg from '../../assets/brand/symbole.svg?raw';
+
+interface Props {
+  class?: string;
+  anime?: boolean;
+}
+const { class: classe = '', anime = false } = Astro.props;
+const html = svg.replace(
+  '<svg ',
+  `<svg class="symbole ${classe}"${anime ? ' data-anime="segment"' : ''} aria-hidden="true" focusable="false" `,
+);
+---
+
+<Fragment set:html={html} />

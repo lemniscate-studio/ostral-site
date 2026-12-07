@@ -1,0 +1,347 @@
+---
+import type { CollectionEntry } from 'astro:content';
+import { liens, livraisonsDepuis } from '../../lib/chaine';
+import Chargement from '../ui/Chargement.astro';
+import Icone from '../ui/Icone.astro';
+import Symbole from '../ui/Symbole.astro';
+
+type Data = CollectionEntry<'page'>['data'];
+interface Props {
+  fonctionnement: Data['fonctionnement'];
+  demo: Data['demo'];
+}
+const { fonctionnement: f, demo: d } = Astro.props;
+const r = d.resultat;
+const actions = ['saisir', 'retracer', 'rappeler'];
+
+// Géométrie partagée avec .chaine-demo (demo.css) : colonnes de 200 px, cartes de 56 px, écart de 8 px.
+const geo = { largeur: 672, colonne: 200, carte: 56, ecart: 8 };
+const lotsNoms: string[] = r.lots.map((l: { nom: string }) => l.nom);
+const schema = liens(lotsNoms.length, r.clients.length, livraisonsDepuis(lotsNoms, r.clients), geo);
+---
+
+<div class="cadre-panneau">
+  <section
+    id="comment"
+    class="fonctionnement panneau panneau--grille region"
+    aria-labelledby="comment-titre"
+  >
+    <div class="wrapper">
+      <p class="etiquette fonctionnement__surtitre">{f.surtitre}</p>
+      <h2 id="comment-titre" class="fonctionnement__titre">
+        {f.titre}
+      </h2>
+
+      <!-- Îlot : sans JS, les écrans saisie, résultat et dossier s'affichent en séquence et les boutons restent inactifs. -->
+      <ostral-demo class="demo" data-stage="saisie" data-etape="1">
+        <div class="demo__etapes">
+          <ol role="list" class="demo__liste" aria-label={f.etapesLibelle}>
+            {f.etapes.map((e, i) => (
+              <li>
+                <button
+                  type="button"
+                  class="demo__etape"
+                  data-action={actions[i]}
+                  data-etape={i + 1}
+                  aria-current={i === 0 ? 'step' : undefined}
+                  disabled
+                >
+                  <span class="demo__numero" aria-hidden="true">
+                    {i + 1}
+                  </span>
+                  <span class="demo__court">{e.court}</span>
+                  <span class="demo__long">
+                    <span class="etiquette">{e.etiquette}</span>
+                    <span class="titre-carte">{e.titre}</span>
+                    <span class="demo__texte-etape">{e.texte}</span>
+                  </span>
+                </button>
+              </li>
+            ))}
+          </ol>
+          <div class="demo__details">
+            {f.etapes.map((e, i) => (
+              <div data-detail={i + 1}>
+                <p class="titre-carte">{e.titre}</p>
+                <p class="demo__texte-etape">{e.texte}</p>
+              </div>
+            ))}
+          </div>
+          <p class="demo__lancer">
+            <button type="button" class="bouton bouton--vert" data-action="retracer" disabled>
+              <Icone nom="lecture" />
+              {f.lancer}
+            </button>
+          </p>
+        </div>
+
+        <div
+          id="demo-jouable"
+          class="demo__fenetre"
+          role="region"
+          aria-label={d.region}
+          tabindex="-1"
+        >
+          <div class="demo__barre">
+            <span class="demo__libelle">
+              <Symbole />
+              <span data-barre="saisie">{d.barres.saisie}</span>
+              <span data-barre="trace">{d.barres.trace}</span>
+              <span data-barre="dossier">{d.barres.dossier}</span>
+            </span>
+            <span class="demo__mention">
+              <Icone nom="info" />
+              {d.mention}
+            </span>
+          </div>
+          <p class="visually-hidden" aria-live="polite" data-annonce></p>
+
+          <div class="demo__corps">
+            <div class="demo__ecran demo__ecran--centre" data-ecran="saisie">
+              <h3 class="visually-hidden" tabindex="-1">
+                {d.barres.saisie}
+              </h3>
+              <div class="tablette" role="img" aria-label={d.saisie.alt}>
+                <div class="tablette__ecran">
+                  <p class="tablette__tete">
+                    <strong>{d.saisie.quai}</strong>
+                    <span>{d.saisie.heure}</span>
+                  </p>
+                  <p class="tablette__lot">
+                    <svg viewBox="0 0 28 20" aria-hidden="true">
+                      <path d="M0 0h2v20H0zM4 0h1v20H4zM7 0h3v20H7zM12 0h1v20h-1zM15 0h2v20h-2zM19 0h1v20h-1zM22 0h3v20h-3zM27 0h1v20h-1z" />
+                    </svg>
+                    <span>
+                      <strong>{d.saisie.lot}</strong>
+                      <br />
+                      <span>{d.saisie.produit}</span>
+                    </span>
+                    <strong>{d.saisie.poids}</strong>
+                  </p>
+                  <p class="tablette__valider">{d.saisie.valider}</p>
+                </div>
+              </div>
+              <button type="button" class="bouton bouton--contour" data-action="retracer" disabled>
+                {d.saisie.suivant}
+                <Icone nom="fleche-droite" />
+              </button>
+            </div>
+
+            <div class="demo__ecran demo__ecran--ouverture" data-ecran="ouverture">
+              <h3 class="demo__titre-ecran demo__titre-ecran--grand" tabindex="-1">
+                {d.ouverture.titre}
+              </h3>
+              <p class="demo__consigne">{d.ouverture.consigne}</p>
+              <p class="demo__alerte">
+                <Icone nom="alerte" />
+                <span>
+                  <strong>{d.ouverture.alerte}</strong>
+                  <br />
+                  <span>{d.ouverture.alerteDetail}</span>
+                </span>
+              </p>
+              <button type="button" class="bouton bouton--vert" data-action="lancer" disabled>
+                <Icone nom="recherche" />
+                {d.ouverture.bouton}
+              </button>
+            </div>
+
+            <div class="demo__ecran demo__ecran--centre" data-ecran="recherche">
+              <Chargement />
+              <h3 class="demo__statut-recherche" tabindex="-1">
+                {d.recherche.statut}
+              </h3>
+            </div>
+
+            <div class="demo__ecran" data-ecran="resultat">
+              <h3 class="demo__titre-ecran" tabindex="-1">
+                {r.titre}
+              </h3>
+              <p class="demo__pastille">
+                <span class="pastille-ok">
+                  <Icone nom="coche" />
+                </span>
+                {r.statut}
+              </p>
+              <p class="demo__aide">{r.aide}</p>
+              <div class="chaine-demo-cadre">
+                <div class="chaine-demo">
+                  <svg
+                    class="chaine-demo__liens"
+                    viewBox={`0 0 ${geo.largeur} ${schema.hauteur}`}
+                    fill="none"
+                    aria-hidden="true"
+                  >
+                    {schema.traces.map((t) => (
+                      <path d={t} />
+                    ))}
+                  </svg>
+                  <p class="etiquette">{r.colonnes[0]}</p>
+                  <p class="etiquette">{r.colonnes[1]}</p>
+                  <p class="etiquette">{r.colonnes[2]}</p>
+                  <div class="chaine-demo__col">
+                    <div class="maillon maillon--alerte">
+                      <b>
+                        {r.source.nom}
+                        <i>{r.source.valeur}</i>
+                      </b>
+                      <span>{r.source.detail}</span>
+                    </div>
+                  </div>
+                  <ul role="list" class="chaine-demo__col">
+                    {r.lots.map((l: any) => (
+                      <li>
+                        <button
+                          type="button"
+                          class="maillon"
+                          data-fiche-ouvrir={l.nom}
+                          aria-label={`${r.fiche} ${l.nom}, ${l.produit}, ${l.unites} ${r.unites}`}
+                          disabled
+                        >
+                          <b>
+                            {l.nom}
+                            <i>{l.valeur}</i>
+                          </b>
+                          <span>{l.produit}</span>
+                        </button>
+                      </li>
+                    ))}
+                  </ul>
+                  <ul role="list" class="chaine-demo__col">
+                    {r.clients.map((c: any) => (
+                      <li class="maillon">
+                        <b>
+                          {c.nom}
+                          <i>{c.valeur}</i>
+                        </b>
+                        <span>{c.detail}</span>
+                      </li>
+                    ))}
+                  </ul>
+                </div>
+              </div>
+              <div class="demo__fiche" aria-live="polite">
+                {r.lots.map((l: any) => (
+                  <p data-fiche={l.nom}>
+                    <strong>
+                      {r.fiche} {l.nom}
+                    </strong>{' '}
+                    · {l.produit} · {l.unites} {r.unites} · {l.clients}
+                  </p>
+                ))}
+                <button
+                  type="button"
+                  class="demo__fermer-fiche"
+                  data-action-fiche="fermer"
+                  aria-label={r.fermerFiche}
+                >
+                  <Icone nom="fermer" />
+                </button>
+              </div>
+              <p class="demo__bilan chiffres">
+                <strong>{r.bilanTitre}</strong>
+                <span>{r.bilan}</span>
+                <span class="demo__ecart">
+                  <Icone nom="coche" />
+                  {r.ecart}
+                </span>
+              </p>
+              <button
+                type="button"
+                class="bouton bouton--vert demo__suite"
+                data-action="rappeler"
+                disabled
+              >
+                {r.bouton}
+                <Icone nom="fleche-droite" />
+              </button>
+            </div>
+
+            <div class="demo__ecran" data-ecran="dossier">
+              <h3 class="demo__titre-ecran" tabindex="-1">
+                {d.dossier.titre}
+              </h3>
+              <p class="demo__resume">{d.dossier.resume}</p>
+              <div class="demo__tableau">
+                <table class="chiffres">
+                  <thead>
+                    <tr>
+                      {d.dossier.colonnes.map((c: string) => (
+                        <th scope="col">{c}</th>
+                      ))}
+                    </tr>
+                  </thead>
+                  <tbody>
+                    {r.clients.map((c: any) => (
+                      <tr>
+                        <th scope="row">{c.nom}</th>
+                        <td>{c.lots}</td>
+                        <td>{c.unites}</td>
+                      </tr>
+                    ))}
+                  </tbody>
+                </table>
+              </div>
+              <div class="demo__rappelconso">
+                <p class="etiquette">{d.dossier.rappelConsoTitre}</p>
+                <p data-copie>
+                  {d.dossier.rappelConso.map((l: string, i: number) => (
+                    <>
+                      {i > 0 && <br />}
+                      {l}
+                    </>
+                  ))}
+                </p>
+              </div>
+              <div class="demo__actions-dossier">
+                <p>{d.dossier.declaration}</p>
+                <div class="cluster">
+                  <button type="button" class="bouton bouton--vert" data-action-copier disabled>
+                    <Icone nom="copier" />
+                    <span data-copier="avant">{d.dossier.copier}</span>
+                    <span data-copier="apres">{d.dossier.copie}</span>
+                  </button>
+                  <button
+                    type="button"
+                    class="bouton bouton--contour demo__terminer"
+                    data-action="terminer"
+                    disabled
+                  >
+                    {d.dossier.terminer}
+                  </button>
+                </div>
+                <p class="demo__copie-echec" role="status">
+                  {d.dossier.copieEchec}
+                </p>
+              </div>
+            </div>
+
+            <div class="demo__ecran demo__ecran--centre" data-ecran="fin">
+              <Symbole class="demo__symbole-fin" anime />
+              <h3 class="demo__titre-ecran demo__titre-ecran--grand" tabindex="-1">
+                {d.fin.titre}
+              </h3>
+              <div class="cluster demo__fin-actions">
+                <a href="#demo" class="bouton bouton--vert">
+                  {d.fin.demo}
+                </a>
+                <button
+                  type="button"
+                  class="bouton bouton--contour"
+                  data-action="recommencer"
+                  disabled
+                >
+                  {d.fin.recommencer}
+                </button>
+              </div>
+            </div>
+          </div>
+        </div>
+      </ostral-demo>
+    </div>
+  </section>
+</div>
+
+<script>
+  import './../../scripts/demo';
+</script>

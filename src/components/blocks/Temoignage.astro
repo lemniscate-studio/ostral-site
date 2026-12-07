@@ -1,0 +1,50 @@
+---
+import { Picture } from 'astro:assets';
+import type { CollectionEntry } from 'astro:content';
+import atelier from '../../assets/img/portrait_atelier.jpeg';
+
+interface Props {
+  temoignage: CollectionEntry<'page'>['data']['temoignage'];
+}
+const { temoignage: t } = Astro.props;
+---
+
+<section id="temoignage" class="temoignage region" aria-labelledby="temoignage-titre">
+  <div class="wrapper">
+    <figure class="temoignage__figure">
+      <Picture
+        src={atelier}
+        formats={['avif', 'webp']}
+        widths={[384, 576, 768]}
+        sizes="(min-width: 30em) 28rem, calc(100vw - 2rem)"
+        alt={t.photoAlt}
+        class="temoignage__photo"
+      />
+      <div>
+        <blockquote>
+          <p id="temoignage-titre" class="temoignage__titre">
+            {t.titre}
+          </p>
+          <p class="temoignage__citation chapo color-appui">{t.citation}</p>
+        </blockquote>
+        <figcaption class="temoignage__signature">
+          <span>
+            <strong>{t.nom}</strong>
+            <br />
+            <span class="color-doux">{t.fonction}</span>
+          </span>
+        </figcaption>
+        <ul role="list" class="temoignage__chiffres grid" data-reveal>
+          {t.chiffres.map((c) => (
+            <li>
+              <p class="temoignage__chiffre" data-brassage>
+                {c.chiffre}
+              </p>
+              <p class="petit color-doux">{c.texte}</p>
+            </li>
+          ))}
+        </ul>
+      </div>
+    </figure>
+  </div>
+</section>

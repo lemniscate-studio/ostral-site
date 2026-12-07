@@ -1,0 +1,172 @@
+.evitement {
+  position: absolute;
+  inset-block-start: -100px;
+  inset-inline-start: var(--space-s);
+  z-index: 10;
+  padding-block: var(--space-xs);
+  padding-inline: var(--space-s);
+  background-color: var(--color-surface);
+  color: var(--color-texte);
+  border-radius: var(--radius-md);
+}
+
+.evitement:focus {
+  inset-block-start: var(--space-s);
+}
+
+/* Fixe, hors de <main>. Prend la couleur de la section qu'il survole (data-fond, posé par le script) :
+   sombre par défaut, clair en redéfinissant ses jetons panneau sur ceux du thème.
+   Bord à bord : le retrait du haut et des côtés est une bordure transparente que le fond traverse,
+   le contenu ne bouge donc pas entre l'état initial et l'état défilé. */
+.site-header {
+  position: fixed;
+  inset-block-start: 0;
+  inset-inline: 0;
+  z-index: 6;
+  display: flex;
+  gap: var(--space-m);
+  align-items: center;
+  justify-content: space-between;
+  padding-block: var(--space-s);
+  padding-inline: var(--space-m);
+  background-color: var(--color-panneau);
+  color: var(--color-panneau-texte);
+  border: var(--space-xs) solid transparent;
+  border-block-end: 1px solid var(--color-panneau-filet);
+}
+
+.site-header[data-fond='clair'] {
+  --color-panneau: var(--color-fond);
+  --color-panneau-texte: var(--color-texte);
+  --color-panneau-doux: var(--color-texte-doux);
+  --color-panneau-bordure: var(--color-bordure);
+  --color-panneau-filet: var(--color-filet);
+  --color-panneau-carte: var(--color-surface);
+  --color-panneau-accent: var(--color-accent-texte);
+  --color-panneau-sur-accent: var(--color-sur-accent);
+}
+
+/* Tout en haut, il se fond dans le hero (sa grille reste visible). */
+.site-header[data-haut] {
+  background-color: transparent;
+  border-block-end-color: transparent;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .site-header {
+    transition:
+      background-color 0.2s,
+      border-color 0.2s,
+      color 0.2s;
+  }
+}
+
+.site-header :focus-visible {
+  outline-color: var(--color-panneau-texte);
+}
+
+.site-header a:not(.bouton) {
+  color: inherit;
+  font-size: var(--text-petit);
+  font-weight: var(--font-weight-medium);
+  text-decoration: none;
+}
+
+/* Liens texte : doux au repos, plein au survol et au focus, sans soulignement. Le logo reste plein. */
+.site-header a:not(.bouton, .site-header__logo) {
+  color: var(--color-panneau-doux);
+}
+
+.site-header a:not(.bouton, .site-header__logo):is(:hover, :focus-visible) {
+  color: var(--color-panneau-texte);
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .site-header a:not(.bouton, .site-header__logo) {
+    transition: color 0.15s;
+  }
+}
+
+.site-header .site-header__logo {
+  display: inline-flex;
+  align-items: center;
+}
+
+.site-header__logo .logo {
+  block-size: 28px;
+  inline-size: auto;
+}
+
+.site-header__nav ul {
+  --gutter: var(--space-l);
+}
+
+.site-header__actions {
+  --gutter: var(--space-m);
+}
+
+.site-header__demo {
+  min-block-size: 44px;
+  font-size: var(--text-petit);
+}
+
+.site-header__menu {
+  display: none;
+}
+
+.site-header__menu summary {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  inline-size: 44px;
+  block-size: 44px;
+  list-style: none;
+  border: 1px solid var(--color-panneau-bordure);
+  border-radius: var(--radius-md);
+  cursor: pointer;
+}
+
+.site-header__menu summary::-webkit-details-marker {
+  display: none;
+}
+
+.site-header__menu nav {
+  position: absolute;
+  inset-block-start: 100%;
+  inset-inline: 0;
+  padding-block: var(--space-2xs) var(--space-s);
+  padding-inline: var(--space-s);
+  background-color: var(--color-panneau-carte);
+  border: var(--space-xs) solid transparent;
+  border-block-end: 1px solid var(--color-panneau-filet);
+}
+
+.site-header__menu li a:not(.bouton) {
+  display: block;
+  padding-block: var(--space-xs);
+  font-size: var(--text-chapo);
+}
+
+.site-header__menu li + li {
+  border-block-start: 1px solid var(--color-panneau-filet);
+}
+
+@media (width < 60em) {
+  .site-header {
+    padding-block: var(--space-2xs);
+    padding-inline: var(--space-s) var(--space-2xs);
+  }
+
+  .site-header__nav,
+  .site-header__actions {
+    display: none;
+  }
+
+  .site-header__menu {
+    display: block;
+  }
+
+  .site-header__logo .logo {
+    block-size: 24px;
+  }
+}

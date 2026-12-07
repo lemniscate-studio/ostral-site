@@ -1,0 +1,103 @@
+---
+import type { CollectionEntry } from 'astro:content';
+import Icone from '../ui/Icone.astro';
+import LienModale from '../ui/LienModale.astro';
+
+interface Props {
+  demande: CollectionEntry<'page'>['data']['demande'];
+}
+const { demande: d } = Astro.props;
+const selects = (['activite', 'effectif', 'sites'] as const).map((nom) => ({
+  nom,
+  ...d.champs[nom],
+}));
+---
+
+<div class="cadre-panneau">
+  <section id="demo" class="demande panneau region" aria-labelledby="demande-titre">
+    <div class="wrapper demande__grille">
+      <div>
+        <h2 id="demande-titre" class="demande__titre">
+          {d.titre}
+        </h2>
+        <p class="chapo demande__chapo">{d.chapo}</p>
+      </div>
+
+      <ostral-form>
+        <!-- Rien n'est envoyé (ADR-004) : pas d'action réseau. -->
+        <form class="demande__form" novalidate data-state="initial">
+          <div class="demande__resume" tabindex="-1" data-resume>
+            <p>
+              <strong>{d.resumeErreurs}</strong>
+            </p>
+            <ul></ul>
+          </div>
+
+          {selects.map((c, i) => (
+            <div class:list={['demande__champ', i > 0 && 'demande__champ--demi']}>
+              <label for={`f-${c.nom}`}>{c.libelle}</label>
+              <div class="demande__select">
+                <select id={`f-${c.nom}`} name={c.nom} required>
+                  <option value="">{d.choisir}</option>
+                  {c.options?.map((o) => (
+                    <option value={o.valeur}>{o.texte}</option>
+                  ))}
+                </select>
+                <Icone nom="chevron-bas" />
+              </div>
+              <p id={`f-${c.nom}-erreur`} class="demande__erreur petit">
+                {c.manquant}
+              </p>
+            </div>
+          ))}
+          <div class="demande__champ">
+            <label for="f-email">{d.champs.email.libelle}</label>
+            <input
+              id="f-email"
+              name="email"
+              type="email"
+              autocomplete="email"
+              placeholder={d.champs.email.exemple}
+              required
+            />
+            <p id="f-email-erreur" class="demande__erreur petit">
+              {d.champs.email.invalide}
+            </p>
+          </div>
+
+          <div aria-live="polite" class="demande__tri">
+            <div class="demande__hors-cible">
+              <p class="titre-carte">{d.horsCible.titre}</p>
+              <p>{d.horsCible.texte}</p>
+              <p>
+                <LienModale>{d.horsCible.lien}</LienModale>
+              </p>
+            </div>
+            <p class="demande__grand-compte petit">{d.grandCompte}</p>
+          </div>
+
+          <div class="demande__envoi">
+            <button type="submit" class="bouton bouton--principal demande__bouton" disabled>
+              {d.bouton}
+              <Icone nom="fleche-droite" />
+            </button>
+            <p class="petit color-doux">{d.sousBouton}</p>
+          </div>
+          <noscript>
+            <p class="demande__sans-js petit">
+              {d.sansJs} <a href="/projet-etude/">{d.sansJsLien}</a>
+            </p>
+          </noscript>
+
+          <p class="demande__mention petit color-doux">
+            {d.mention} <a href="/confidentialite/">{d.confidentialite}</a>
+          </p>
+        </form>
+      </ostral-form>
+    </div>
+  </section>
+</div>
+
+<script>
+  import './../../scripts/form';
+</script>

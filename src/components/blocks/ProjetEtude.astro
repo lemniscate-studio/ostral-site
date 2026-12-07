@@ -1,0 +1,66 @@
+---
+// Contenu de la modale du projet d'étude, partagé par le <dialog> et la page /projet-etude/.
+import type { CollectionEntry } from 'astro:content';
+import Icone from '../ui/Icone.astro';
+import Symbole from '../ui/Symbole.astro';
+
+interface Props {
+  modale: CollectionEntry<'page'>['data']['modale'];
+  titreId: string;
+  /** Page complète : un seul contexte, pas de bouton de fermeture. */
+  page?: boolean;
+}
+const { modale: m, titreId, page = false } = Astro.props;
+const Titre = page ? 'h1' : 'h2';
+---
+
+<div class="projet-etude flow">
+  <Symbole class="projet-etude__symbole" />
+  <p class="etiquette color-doux">{m.surtitre}</p>
+  <Titre id={titreId} class="projet-etude__titre" tabindex="-1">
+    {m.titre}
+  </Titre>
+  {page ? (
+    <p class="projet-etude__contexte petit">
+      <Icone nom="info" />
+      {m.contexteLien}
+    </p>
+  ) : (
+    <>
+      <p class="projet-etude__contexte petit" data-contexte="formulaire">
+        <Icone nom="info" />
+        {m.contexteFormulaire}
+      </p>
+      <p class="projet-etude__contexte petit" data-contexte="lien">
+        <Icone nom="info" />
+        {m.contexteLien}
+      </p>
+    </>
+  )}
+  <p class="color-appui">{m.texte}</p>
+  <p class="projet-etude__liens cluster">
+    <a class="bouton bouton--principal" href={m.etudeHref} data-mesure="clic_etude_de_cas">
+      {m.etude}
+      <Icone nom="fleche-droite" />
+    </a>
+    <a href={m.contactHref} data-mesure="clic_contact_lemniscate">
+      {m.contact}
+    </a>
+  </p>
+  {page ? (
+    <p>
+      <a class="projet-etude__fermer" href="/">
+        {m.retour}
+      </a>
+    </p>
+  ) : (
+    <form method="dialog" class="projet-etude__fermer-form">
+      <button class="projet-etude__fermer" value="fermer">
+        {m.fermer}
+      </button>
+      <button class="projet-etude__croix" value="fermer" aria-label={m.fermerIcone}>
+        <Icone nom="fermer" />
+      </button>
+    </form>
+  )}
+</div>

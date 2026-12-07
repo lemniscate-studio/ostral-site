@@ -1,0 +1,21 @@
+---
+// Pictogrammes 24 × 24 en currentColor (src/assets/icons/), décoratifs par défaut.
+interface Props {
+  nom: string;
+  class?: string;
+}
+const svgs = import.meta.glob<string>('../../assets/icons/*.svg', {
+  query: '?raw',
+  import: 'default',
+  eager: true,
+});
+const { nom, class: classe = '' } = Astro.props;
+const svg = svgs[`../../assets/icons/${nom}.svg`];
+if (!svg) throw new Error(`Icône inconnue : ${nom}`);
+const html = svg.replace(
+  '<svg ',
+  `<svg class="icone ${classe}" aria-hidden="true" focusable="false" `,
+);
+---
+
+<Fragment set:html={html} />

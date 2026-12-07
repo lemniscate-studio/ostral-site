@@ -10,7 +10,7 @@ export default defineConfig({
   forbidOnly: !!process.env.CI,
   retries: process.env.CI ? 1 : 0,
   reporter: process.env.CI ? [['github'], ['html', { open: 'never' }]] : 'list',
-  use: { baseURL: 'http://localhost:4322', trace: 'on-first-retry' },
+  use: { baseURL: 'http://localhost:4390', trace: 'on-first-retry' },
   projects: Object.entries(browsers).flatMap(([browser, device]) =>
     Object.entries(viewports).map(([size, viewport]) => ({
       name: `${browser}-${size}`,
@@ -18,8 +18,8 @@ export default defineConfig({
     })),
   ),
   webServer: {
-    command: 'pnpm build && pnpm preview --port 4322 --ignore-lock',
-    url: 'http://localhost:4322',
+    command: 'pnpm build && pnpm preview --port 4390 --ignore-lock',
+    url: 'http://localhost:4390',
     reuseExistingServer: !process.env.CI,
   },
 });

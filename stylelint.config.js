@@ -6,6 +6,13 @@ export default {
   rules: {
     'import-notation': 'string',
     'value-keyword-case': ['lower', { ignoreProperties: ['/^--font-/'] }],
+    // Blocs CUBE nommés en BEM : bloc__element--modificateur.
+    'selector-class-pattern': [
+      '^[a-z][a-z0-9]*(-[a-z0-9]+)*(__[a-z0-9]+(-[a-z0-9]+)*)?(--[a-z0-9]+(-[a-z0-9]+)*)?$',
+      { message: 'Classe attendue en BEM : bloc__element--modificateur' },
+    ],
+    // ponytail: la cascade CUBE (couches + exceptions) ordonne déjà les règles ; cette règle ne sait pas lire les @layer.
+    'no-descending-specificity': null,
   },
   overrides: [
     {

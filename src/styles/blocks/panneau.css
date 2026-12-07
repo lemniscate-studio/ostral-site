@@ -1,0 +1,214 @@
+/* Surfaces partagées : panneaux sombres, cartes, filets, pastilles. */
+.cadre-panneau {
+  padding-inline: var(--space-xs);
+}
+
+.cadre-panneau--hero {
+  padding-block-start: var(--space-xs);
+}
+
+.cadre-panneau--pied {
+  padding-block: var(--space-xs);
+}
+
+.panneau {
+  /* À l'intérieur d'un panneau, la région garde des marges plus serrées que l'écart entre sections. */
+  --region-space: var(--space-2xl-3xl);
+
+  background-color: var(--color-panneau);
+  color: var(--color-panneau-texte);
+  border-radius: var(--radius-lg);
+}
+
+.panneau--grille {
+  background-image:
+    linear-gradient(var(--color-panneau-grille) 1px, transparent 1px),
+    linear-gradient(90deg, var(--color-panneau-grille) 1px, transparent 1px);
+  background-size: 40px 40px;
+}
+
+.panneau :focus-visible {
+  outline-color: var(--color-panneau-texte);
+}
+
+.carte {
+  overflow: hidden;
+  background-color: var(--color-surface);
+  border: 1px solid var(--color-filet);
+  border-radius: var(--radius-lg);
+}
+
+.carte-panneau {
+  padding: var(--space-m-l);
+  background-color: var(--color-panneau-carte);
+  border: 1px solid var(--color-panneau-filet);
+  border-radius: var(--radius-lg);
+}
+
+.flottant {
+  background-color: var(--color-surface);
+  border: 1px solid var(--color-filet);
+  border-radius: var(--radius-md);
+  box-shadow: var(--ombre-flottante);
+}
+
+/* Colonnes séparées par des filets : toutes côte à côte, ou toutes en pile. Les filets sont des
+   bordures, pas un fond de grille : rien ne transparaît quand une case apparaît en fondu. */
+.filets {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+}
+
+.filets > * + * {
+  border-block-start: var(--epaisseur-filet) solid var(--color-filet);
+}
+
+@media (width >= 56em) {
+  .filets {
+    grid-template-columns: none;
+    grid-auto-columns: minmax(0, 1fr);
+    grid-auto-flow: column;
+  }
+
+  .filets > * + * {
+    border-block-start: 0;
+    border-inline-start: var(--epaisseur-filet) solid var(--color-filet);
+  }
+}
+
+.pastille-ok {
+  display: inline-flex;
+  flex: none;
+  align-items: center;
+  justify-content: center;
+  inline-size: var(--pastille, 24px);
+  block-size: var(--pastille, 24px);
+  background-color: var(--color-accent-texte);
+  color: var(--color-sur-accent);
+  border-radius: var(--radius-pill);
+}
+
+.pastille-ok .icone {
+  inline-size: 58%;
+  block-size: 58%;
+  stroke-width: 3;
+}
+
+.panneau .pastille-ok {
+  background-color: var(--color-panneau-accent);
+  color: var(--color-panneau-sur-accent);
+}
+
+.voyant {
+  display: inline-block;
+  flex: none;
+  inline-size: 8px;
+  block-size: 8px;
+  background-color: var(--color-vert);
+  border-radius: var(--radius-pill);
+}
+
+.liste-filets {
+  margin-block-start: var(--space-s);
+}
+
+.liste-filets li {
+  display: flex;
+  gap: var(--space-xs);
+  padding-block: var(--space-xs);
+  border-block-start: 1px solid var(--color-filet);
+}
+
+.liste-filets .icone {
+  --icone: 18px;
+
+  margin-block-start: var(--space-3xs);
+}
+
+.lien-panneau {
+  color: var(--color-panneau-accent);
+  font-weight: var(--font-weight-semibold);
+}
+
+.lien-fleche {
+  display: inline-flex;
+  gap: var(--space-2xs);
+  align-items: center;
+  color: var(--color-panneau-texte);
+  text-decoration: none;
+}
+
+.lien-fleche .icone {
+  --icone: 16px;
+
+  opacity: 0;
+  translate: -4px 0;
+  transition:
+    opacity 0.15s,
+    translate 0.15s;
+}
+
+.lien-fleche:hover .icone,
+.lien-fleche:focus-visible .icone {
+  opacity: 1;
+  translate: 0;
+}
+
+main:focus {
+  outline: none;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .is-visible .voyant {
+    animation: voyant 1.8s 2;
+  }
+}
+
+@keyframes voyant {
+  0% {
+    box-shadow: 0 0 0 0 rgb(29 187 40 / 50%);
+  }
+
+  70%,
+  100% {
+    box-shadow: 0 0 0 7px rgb(29 187 40 / 0%);
+  }
+}
+
+/* Bouton pause des boucles : discret, mais visible et atteignable (44 px). */
+.bouton-pause {
+  display: inline-flex;
+  align-items: center;
+  min-block-size: 44px;
+  padding: 0;
+  background-color: transparent;
+  color: inherit;
+  border: 0;
+  font-size: var(--text-petit);
+  font-weight: var(--font-weight-medium);
+  cursor: pointer;
+}
+
+.bouton-pause[hidden] {
+  display: none;
+}
+
+.bouton-pause > span {
+  display: inline-flex;
+  gap: var(--space-2xs);
+  align-items: center;
+}
+
+.bouton-pause .icone {
+  --icone: 18px;
+}
+
+.bouton-pause:hover > span {
+  text-decoration: underline;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .bouton-pause {
+    display: none;
+  }
+}

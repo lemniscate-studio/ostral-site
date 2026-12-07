@@ -1,0 +1,111 @@
+.preuve__etiquette {
+  color: var(--color-texte-doux);
+  text-align: center;
+}
+
+.preuve__logos {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+  gap: var(--space-l) var(--space-m);
+  place-items: center;
+  margin-block-start: var(--space-l);
+  color: var(--color-texte-doux);
+  font-size: var(--text-chapo);
+  font-weight: var(--font-weight-semibold);
+  line-height: 1.2;
+}
+
+/* Mots-symboles fictifs : une graphie par client, en texte réel. */
+.preuve__logos li:nth-child(1) {
+  font-family: var(--font-titre);
+  letter-spacing: 0.14em;
+}
+
+.preuve__logos li:nth-child(2) {
+  font-style: italic;
+  font-weight: var(--font-weight-medium);
+}
+
+.preuve__logos li:nth-child(3) {
+  font-family: var(--font-titre);
+  font-size: var(--step-1);
+  letter-spacing: -0.03em;
+}
+
+.preuve__logos li:nth-child(4) {
+  font-size: var(--text-petit);
+  letter-spacing: 0.08em;
+}
+
+.preuve__logos li:nth-child(5) {
+  font-family: var(--font-titre);
+  font-weight: var(--font-weight-medium);
+}
+
+.preuve__logos li:nth-child(6) {
+  letter-spacing: -0.02em;
+}
+
+.preuve__logos li:nth-child(7) {
+  font-family: var(--font-titre);
+  font-size: var(--step-0);
+  letter-spacing: 0.2em;
+}
+
+.preuve__logos li:nth-child(8) {
+  font-weight: var(--font-weight-medium);
+}
+
+.preuve__logos li:nth-child(9) {
+  font-family: var(--font-titre);
+  font-size: var(--step-1);
+  font-style: italic;
+}
+
+.preuve__logos li:nth-child(10) {
+  font-size: var(--step-0);
+  letter-spacing: 0.1em;
+}
+
+.preuve__logos li:nth-child(11) {
+  font-family: var(--font-titre);
+  font-weight: var(--font-weight-medium);
+}
+
+.preuve__logos li:nth-child(12) {
+  font-weight: var(--font-weight-medium);
+}
+
+.preuve__chiffres {
+  margin-block-start: var(--space-2xl);
+  border-block-start: 1px solid var(--color-filet);
+}
+
+.preuve__chiffres li {
+  padding-block-start: var(--space-l);
+  padding-inline-end: var(--space-m);
+}
+
+.preuve__chiffres li + li {
+  padding-inline-start: var(--space-m);
+}
+
+.preuve__chiffre {
+  font-family: var(--font-titre);
+  font-size: var(--step-4);
+  font-weight: var(--font-weight-semibold);
+  line-height: var(--leading-display);
+  letter-spacing: var(--tracking-titre);
+}
+
+.preuve__chiffres p + p {
+  margin-block-start: var(--space-2xs);
+}
+
+@media (width < 56em) {
+  .preuve__chiffres li,
+  .preuve__chiffres li + li {
+    padding-block-end: var(--space-m);
+    padding-inline: 0;
+  }
+}

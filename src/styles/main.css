@@ -2,13 +2,26 @@
 @layer reset, tokens, global, compositions, utilities, blocks, exceptions;
 
 @import './fonts.css';
-
-/* @import "./reset.css" layer(reset);  à créer (P2) */
+@import './reset.css' layer(reset);
 @import './tokens.css' layer(tokens);
-
-/* @import "./global.css" layer(global);  à créer (P2) */
+@import './global.css' layer(global);
 @import './compositions.css' layer(compositions);
-
-/* @import "./utilities.css" layer(utilities);  à créer (P2) */
-
-/* Les fichiers de blocs (blocks/*.css) déclarent eux-mêmes @layer blocks { … } et les exceptions @layer exceptions { … }. */
+@import './utilities.css' layer(utilities);
+@import './blocks/panneau.css' layer(blocks);
+@import './blocks/bouton.css' layer(blocks);
+@import './blocks/site-header.css' layer(blocks);
+@import './blocks/hero.css' layer(blocks);
+@import './blocks/preuve.css' layer(blocks);
+@import './blocks/probleme.css' layer(blocks);
+@import './blocks/fonctionnement.css' layer(blocks);
+@import './blocks/demo.css' layer(blocks);
+@import './blocks/temoignage.css' layer(blocks);
+@import './blocks/decideurs.css' layer(blocks);
+@import './blocks/deploiement.css' layer(blocks);
+@import './blocks/tarifs.css' layer(blocks);
+@import './blocks/faq.css' layer(blocks);
+@import './blocks/demande.css' layer(blocks);
+@import './blocks/site-footer.css' layer(blocks);
+@import './blocks/projet-etude.css' layer(blocks);
+@import './blocks/barre-demo.css' layer(blocks);
+@import './exceptions.css' layer(exceptions);

@@ -1,0 +1,77 @@
+.site-footer {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: var(--epaisseur-filet);
+  overflow: hidden;
+  background-color: var(--color-panneau-filet);
+  border: 1px solid var(--color-panneau-filet);
+}
+
+.site-footer__case {
+  min-block-size: 280px;
+  padding-block: var(--space-l) var(--space-xl);
+  padding-inline: var(--space-l-xl);
+  background-color: var(--color-panneau);
+}
+
+.site-footer__titre {
+  margin-block-end: var(--space-s);
+  color: var(--color-panneau-doux);
+  font-size: var(--text-etiquette);
+}
+
+.site-footer ul {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-2xs);
+}
+
+.site-footer__logotype {
+  display: flex;
+  grid-column: span 2;
+  align-items: center;
+  min-block-size: 340px;
+}
+
+/* Le logotype occupe la case, sans dépasser la hauteur prévue par --text-logotype. */
+.site-footer__logotype .logo {
+  inline-size: 100%;
+  max-inline-size: calc(var(--text-logotype) * 3.75);
+  block-size: auto;
+}
+
+.site-footer__infos {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-m);
+}
+
+.site-footer__mentions {
+  margin-block-start: auto;
+  color: var(--color-panneau-doux);
+  font-size: var(--text-etiquette);
+  line-height: 1.6;
+}
+
+.site-footer__mentions p + p {
+  margin-block-start: var(--space-xs);
+  padding-block-start: var(--space-xs);
+  border-block-start: 1px solid var(--color-panneau-filet);
+}
+
+@media (width < 48em) {
+  .site-footer {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .site-footer__case {
+    min-block-size: 0;
+    padding: var(--space-m);
+  }
+
+  .site-footer__logotype {
+    grid-column: auto;
+    min-block-size: 0;
+    padding-block: var(--space-2xl);
+  }
+}

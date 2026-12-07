@@ -1,0 +1,57 @@
+.bouton {
+  display: inline-flex;
+  gap: var(--space-2xs);
+  align-items: center;
+  justify-content: center;
+  min-block-size: 48px;
+  padding-inline: var(--space-m);
+  border: 1px solid transparent;
+  border-radius: var(--radius-md);
+  font-family: var(--font-texte);
+  font-size: var(--step-0);
+  font-weight: var(--font-weight-semibold);
+  line-height: 1.2;
+  text-align: center;
+  text-decoration: none;
+  cursor: pointer;
+  transition:
+    filter 0.15s,
+    border-color 0.15s;
+}
+
+.bouton:hover {
+  filter: brightness(1.08);
+}
+
+.bouton:disabled {
+  cursor: default;
+}
+
+/* Sur panneau sombre : vert plein, encre dessus (6,82:1). */
+.bouton--vert {
+  background-color: var(--color-panneau-accent);
+  color: var(--color-panneau-sur-accent);
+}
+
+/* Sur fond du thème. */
+.bouton--principal {
+  background-color: var(--color-accent-texte);
+  color: var(--color-sur-accent);
+}
+
+.bouton--contour {
+  background-color: transparent;
+  color: var(--color-panneau-texte);
+  border-color: var(--color-panneau-bordure);
+}
+
+.bouton--contour:hover {
+  filter: none;
+  border-color: var(--color-panneau-doux);
+}
+
+@media (width < 48em) {
+  .bouton--large {
+    inline-size: 100%;
+  }
+}
