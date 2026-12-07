@@ -238,11 +238,10 @@ accueil:
       recommencer: Recommencer
 
   temoignage:
-    photoAlt: "Emplacement photo : Hélène Garnier dans l'atelier de la Conserverie Arvelin (photo générée par IA)"
+    photoAlt: "Hélène Garnier en blouse et charlotte dans l'atelier de la Conserverie Arvelin, une tablette à la main"
     titre: « On savait en 20 minutes. Avant, il fallait la journée. »
     citation: En mars, notre fournisseur de sel nous a signalé un lot non conforme. En 20 minutes, on savait que quatre de nos lots étaient concernés et lesquels de nos neuf clients les avaient reçus. Avant, il m'aurait fallu la journée, et j'aurais tout rappelé par précaution.
     nom: Hélène Garnier
-    initiales: HG
     fonction: responsable qualité, Conserverie Arvelin, 85 salariés
     chiffres:
       - { chiffre: 20 min, texte: 'pour retracer le lot, contre une journée' }

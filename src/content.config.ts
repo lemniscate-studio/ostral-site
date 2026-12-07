@@ -90,7 +90,6 @@ const page = defineCollection({
         titre: t(60),
         citation: t(280),
         nom: t(40),
-        initiales: t(3),
         fonction: t(80),
         chiffres: z.array(z.object({ chiffre: t(12), texte: t(50) })).length(3),
       }),

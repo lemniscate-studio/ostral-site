@@ -1,5 +1,7 @@
 ---
+import { Picture } from 'astro:assets';
 import type { CollectionEntry } from 'astro:content';
+import atelier from '../../assets/img/portrait_atelier.jpeg';
 
 interface Props {
   temoignage: CollectionEntry<'page'>['data']['temoignage'];
@@ -10,8 +12,14 @@ const { temoignage: t } = Astro.props;
 <section id="temoignage" class="temoignage region" aria-labelledby="temoignage-titre">
   <div class="wrapper">
     <figure class="temoignage__figure">
-      <!-- ponytail: emplacement de la photo d'atelier (à produire, spec §9) ; <Picture> quand elle existe. -->
-      <div class="temoignage__photo" role="img" aria-label={t.photoAlt}></div>
+      <Picture
+        src={atelier}
+        formats={['avif', 'webp']}
+        widths={[384, 576, 768]}
+        sizes="(min-width: 30em) 28rem, calc(100vw - 2rem)"
+        alt={t.photoAlt}
+        class="temoignage__photo"
+      />
       <div>
         <blockquote>
           <p id="temoignage-titre" class="temoignage__titre">
@@ -20,9 +28,6 @@ const { temoignage: t } = Astro.props;
           <p class="temoignage__citation chapo color-appui">{t.citation}</p>
         </blockquote>
         <figcaption class="temoignage__signature">
-          <span class="avatar" aria-hidden="true">
-            {t.initiales}
-          </span>
           <span>
             <strong>{t.nom}</strong>
             <br />

@@ -5,15 +5,14 @@
   align-items: center;
 }
 
+/* Photo 9:16 recadrée en 4:5 : visage et tablette dans le cadre. */
 .temoignage__photo {
+  inline-size: min(100%, 28rem); /* 448 × 560 px au plus, toujours en 4:5 */
+  block-size: auto;
   aspect-ratio: 4 / 5;
-  max-block-size: 560px;
+  object-fit: cover;
+  object-position: 50% 25%;
   background-color: var(--color-filet);
-  background-image: repeating-linear-gradient(
-    135deg,
-    transparent 0 14px,
-    var(--color-surface) 14px 15px
-  );
   border-radius: var(--radius-lg);
 }
 
@@ -31,16 +30,8 @@
 }
 
 .temoignage__signature {
-  --avatar: 44px;
-
-  display: flex;
-  gap: var(--space-s);
-  align-items: center;
+  display: block;
   margin-block-start: var(--space-m);
-}
-
-.temoignage__signature .avatar {
-  font-size: var(--text-petit);
 }
 
 .temoignage__chiffres {

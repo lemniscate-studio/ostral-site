@@ -99,20 +99,6 @@
   color: var(--color-panneau-sur-accent);
 }
 
-.avatar {
-  display: inline-flex;
-  flex: none;
-  align-items: center;
-  justify-content: center;
-  inline-size: var(--avatar, 30px);
-  block-size: var(--avatar, 30px);
-  background-color: var(--color-inverse);
-  color: var(--color-sur-inverse);
-  border-radius: var(--radius-pill);
-  font-size: var(--text-etiquette);
-  font-weight: var(--font-weight-semibold);
-}
-
 .voyant {
   display: inline-block;
   flex: none;
