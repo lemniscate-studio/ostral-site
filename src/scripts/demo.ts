@@ -66,7 +66,8 @@ class OstralDemo extends HTMLElement {
       requestAnimationFrame(() => {
         titre?.focus({ preventScroll: true });
         // Nouvel écran : si le haut de la démo est sorti de l'écran (écran précédent plus long), on y remonte.
-        if (this.getBoundingClientRect().top < 0)
+        const entete = document.querySelector('.site-header')?.getBoundingClientRect().bottom ?? 0;
+        if (this.getBoundingClientRect().top < entete)
           this.scrollIntoView({
             block: 'start',
             behavior: mouvementReduit.matches ? 'auto' : 'smooth',

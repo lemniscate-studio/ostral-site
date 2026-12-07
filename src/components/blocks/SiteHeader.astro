@@ -55,6 +55,28 @@ const { nav, general } = Astro.props;
 </header>
 
 <script>
+  // Fond de l'en-tête fixe : celui de la section qu'il survole (panneau sombre ou fond clair).
+  const entete = document.querySelector<HTMLElement>('.site-header');
+  if (entete) {
+    let prevu = false;
+    const maj = () => {
+      prevu = false;
+      const { top, bottom } = entete.getBoundingClientRect();
+      const sombre = document
+        .elementsFromPoint(innerWidth / 2, (top + bottom) / 2)
+        .some((el) => el.classList.contains('panneau'));
+      entete.dataset.fond = sombre ? 'panneau' : 'clair';
+      entete.toggleAttribute('data-haut', scrollY < 1);
+    };
+    const planifier = () => {
+      if (!prevu) requestAnimationFrame(maj);
+      prevu = true;
+    };
+    addEventListener('scroll', planifier, { passive: true });
+    addEventListener('resize', planifier);
+    maj();
+  }
+
   // Referme le menu du téléphone après le choix d'une ancre.
   document
     .querySelectorAll<HTMLAnchorElement>('.site-header__menu a')

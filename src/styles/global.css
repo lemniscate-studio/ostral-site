@@ -1,7 +1,9 @@
 html {
   color-scheme: light;
   scroll-behavior: smooth;
-  scroll-padding-block-start: var(--space-l);
+
+  /* En-tête fixe (logo 44 px + marges) au-dessus des ancres. */
+  scroll-padding-block-start: calc(var(--space-xs) + 2 * var(--space-s) + 44px + var(--space-l));
 }
 
 @media (prefers-color-scheme: dark) {

@@ -14,19 +14,51 @@
   inset-block-start: var(--space-s);
 }
 
-/* Posé sur le panneau du hero, hors de <main>. */
+/* Fixe, hors de <main>. Prend la couleur de la section qu'il survole (data-fond, posé par le script) :
+   sombre par défaut, clair en redéfinissant ses jetons panneau sur ceux du thème.
+   Bord à bord : le retrait du haut et des côtés est une bordure transparente que le fond traverse,
+   le contenu ne bouge donc pas entre l'état initial et l'état défilé. */
 .site-header {
-  position: absolute;
-  inset-block-start: var(--space-xs);
-  inset-inline: var(--space-xs);
-  z-index: 3;
+  position: fixed;
+  inset-block-start: 0;
+  inset-inline: 0;
+  z-index: 6;
   display: flex;
   gap: var(--space-m);
   align-items: center;
   justify-content: space-between;
   padding-block: var(--space-s);
   padding-inline: var(--space-m);
+  background-color: var(--color-panneau);
   color: var(--color-panneau-texte);
+  border: var(--space-xs) solid transparent;
+  border-block-end: 1px solid var(--color-panneau-filet);
+}
+
+.site-header[data-fond='clair'] {
+  --color-panneau: var(--color-fond);
+  --color-panneau-texte: var(--color-texte);
+  --color-panneau-doux: var(--color-texte-doux);
+  --color-panneau-bordure: var(--color-bordure);
+  --color-panneau-filet: var(--color-filet);
+  --color-panneau-carte: var(--color-surface);
+  --color-panneau-accent: var(--color-accent-texte);
+  --color-panneau-sur-accent: var(--color-sur-accent);
+}
+
+/* Tout en haut, il se fond dans le hero (sa grille reste visible). */
+.site-header[data-haut] {
+  background-color: transparent;
+  border-block-end-color: transparent;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .site-header {
+    transition:
+      background-color 0.2s,
+      border-color 0.2s,
+      color 0.2s;
+  }
 }
 
 .site-header :focus-visible {
@@ -105,8 +137,8 @@
   padding-block: var(--space-2xs) var(--space-s);
   padding-inline: var(--space-s);
   background-color: var(--color-panneau-carte);
-  border: 1px solid var(--color-panneau-filet);
-  border-radius: var(--radius-lg);
+  border: var(--space-xs) solid transparent;
+  border-block-end: 1px solid var(--color-panneau-filet);
 }
 
 .site-header__menu li a:not(.bouton) {
