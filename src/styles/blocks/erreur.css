@@ -1,0 +1,237 @@
+/* Page 404 : panneau à grille (en-tête réduit, symbole incomplet, actions), liens de reprise, pied réduit. */
+.erreur__entete {
+  display: flex;
+  gap: var(--space-s);
+  align-items: center;
+  justify-content: space-between;
+  padding-block: var(--space-s);
+  padding-inline: var(--space-m);
+}
+
+.erreur__demo-court {
+  display: none;
+}
+
+@media (width < 48em) {
+  .erreur__demo-long {
+    display: none;
+  }
+
+  .erreur__demo-court {
+    display: inline;
+  }
+
+  .erreur__entete {
+    padding-inline: var(--space-s) var(--space-2xs);
+  }
+
+  .erreur__lien {
+    padding-block: var(--space-s);
+  }
+}
+
+.erreur__logo {
+  display: inline-flex;
+  align-items: center;
+  color: var(--color-panneau-texte);
+}
+
+.erreur__logo .logo {
+  block-size: 28px;
+  inline-size: auto;
+}
+
+.erreur__logo--pied .logo {
+  block-size: 20px;
+}
+
+.erreur__corps {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding-block: var(--space-xl-2xl) var(--space-2xl-3xl);
+  padding-inline: var(--space-s-l);
+  text-align: center;
+}
+
+.erreur__anneau {
+  inline-size: 136px;
+  block-size: 136px;
+}
+
+.erreur__segment {
+  fill: var(--color-panneau-texte);
+}
+
+.erreur__vide {
+  fill: none;
+  stroke: var(--color-panneau-doux);
+  stroke-width: 9;
+  stroke-dasharray: 22 18;
+}
+
+.erreur__surtitre {
+  margin-block-start: var(--space-l);
+  color: var(--color-panneau-doux);
+}
+
+.erreur__titre {
+  max-inline-size: 20ch;
+  margin-block-start: var(--space-xs);
+  font-size: var(--step-4);
+  line-height: var(--leading-display);
+  letter-spacing: var(--tracking-display);
+  text-wrap: balance;
+}
+
+.erreur__texte {
+  max-inline-size: 36rem;
+  margin-block-start: var(--space-m);
+  color: var(--color-panneau-appui);
+  text-wrap: pretty;
+}
+
+.erreur__chemin {
+  padding-inline: var(--space-2xs);
+  background-color: var(--color-panneau-carte);
+  border: 1px solid var(--color-panneau-filet);
+  border-radius: var(--radius-sm);
+  color: var(--color-panneau-texte);
+  font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+  font-size: var(--text-petit);
+  overflow-wrap: anywhere;
+}
+
+.erreur__actions {
+  --gutter: var(--space-xs);
+  --cluster-justify: center;
+
+  margin-block-start: var(--space-l);
+}
+
+.erreur__actions .icone {
+  --icone: 20px;
+}
+
+.erreur__ailleurs {
+  padding-block: var(--space-xl-2xl);
+}
+
+.erreur__liens {
+  --grid-min: 14rem;
+  --gutter: var(--space-s);
+
+  margin-block-start: var(--space-m);
+}
+
+.erreur__liens li {
+  display: flex;
+}
+
+.erreur__lien {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  gap: var(--space-3xs);
+  padding: var(--space-m);
+  color: var(--color-texte);
+  text-decoration: none;
+  transition: border-color 0.15s;
+}
+
+.erreur__lien:hover {
+  border-color: var(--color-bordure);
+}
+
+.erreur__lien-titre {
+  display: flex;
+  gap: var(--space-xs);
+  align-items: center;
+  justify-content: space-between;
+  font-family: var(--font-titre);
+  font-size: var(--step-1);
+  font-weight: var(--font-weight-semibold);
+  line-height: var(--leading-carte);
+  letter-spacing: var(--tracking-carte);
+}
+
+.erreur__lien-titre .icone {
+  --icone: 20px;
+
+  flex: none;
+  color: var(--color-accent-texte);
+  transition: translate 0.15s;
+}
+
+.erreur__lien:hover .icone {
+  translate: 3px 0;
+}
+
+.erreur__lien-texte {
+  color: var(--color-texte-doux);
+  font-size: var(--text-petit);
+}
+
+.erreur__pied {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-xs) var(--space-l);
+  align-items: center;
+  justify-content: space-between;
+  padding-block: var(--space-m);
+  padding-inline: var(--space-m-l);
+}
+
+.erreur__pied ul {
+  --gutter: var(--space-2xs) var(--space-m);
+}
+
+.erreur__pied ul a {
+  color: var(--color-panneau-appui);
+  font-size: var(--text-petit);
+  text-decoration: none;
+}
+
+.erreur__pied ul a:is(:hover, :focus-visible) {
+  color: var(--color-panneau-texte);
+  text-decoration: underline;
+}
+
+/* Le balayage parcourt l'anneau deux fois à l'ouverture ; le pointillé cherche le segment manquant
+   moins de 5 s (WCAG 2.2.2), puis s'arrête. */
+@media (prefers-reduced-motion: no-preference) {
+  .erreur__segment {
+    animation: erreur-balayage 1.6s steps(1) calc(var(--cran) * 200ms) 2 both;
+  }
+
+  .erreur__vide {
+    animation: erreur-recherche 4.8s linear both;
+  }
+
+  .erreur__lien {
+    transition:
+      border-color 0.15s,
+      translate 0.15s;
+  }
+
+  .erreur__lien:hover {
+    translate: 0 -2px;
+  }
+}
+
+@keyframes erreur-balayage {
+  0% {
+    fill: var(--color-panneau-accent);
+  }
+
+  12.5%,
+  100% {
+    fill: var(--color-panneau-texte);
+  }
+}
+
+@keyframes erreur-recherche {
+  to {
+    stroke-dashoffset: -192;
+  }
+}

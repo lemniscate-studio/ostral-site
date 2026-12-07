@@ -15,6 +15,8 @@ accueil:
     menu: Menu
     pause: Mettre les animations en pause
     relancer: Relancer les animations
+    miseAJour: Mise à jour le
+    retour: Revenir à la page Ostral
 
   nav:
     liens:
@@ -450,3 +452,34 @@ accueil:
     fermer: Continuer la visite
     fermerIcone: Fermer
     retour: Revenir à la page Ostral
+
+  # Page 404 (maquettes « 404 » du canevas Ostral). {chemin} : l'adresse demandée, remplie par le script.
+  erreur:
+    titrePage: Page introuvable
+    demoCourt: Démo
+    symbole: "Le symbole d'Ostral, sans son segment vert"
+    surtitre: Erreur 404
+    titre: Ce maillon manque à la chaîne.
+    texte: "Aucune page ne répond à l'adresse {chemin}. Elle a changé ou n'a jamais existé. Le reste du site est en ordre : reprenez à partir d'ici."
+    chemin: demandée
+    retour: Retour à l'accueil
+    demo: Essayer la démo jouable
+    ailleurs: Reprendre ailleurs
+    liens:
+      - {
+          titre: La démo jouable,
+          texte: "Retracez un lot d'essai, sans inscription.",
+          href: /#demo-jouable,
+        }
+      - {
+          titre: Tarifs,
+          texte: À partir de 290 € HT par site de production et par mois.,
+          href: /#tarifs,
+        }
+      - {
+          titre: Questions,
+          texte: "Les questions qu'on nous pose en démo, et nos réponses.",
+          href: /#questions,
+        }
+      - { titre: Démo de 20 min, texte: 'En visio, sur un produit de votre métier.', href: /#demo }
+    projetEtude: "Projet d'étude Lemniscate"

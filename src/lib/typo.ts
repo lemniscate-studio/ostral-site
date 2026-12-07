@@ -21,3 +21,8 @@ export function typoProfonde<T>(valeur: T): T {
     return Object.fromEntries(Object.entries(valeur).map(([k, v]) => [k, typoProfonde(v)])) as T;
   return valeur;
 }
+
+/** Applique typo() au texte d'un HTML rendu (Markdown des pages légales), sans toucher aux balises. */
+export function typoHtml(html: string): string {
+  return html.replace(/>([^<]+)</g, (_, texte: string) => `>${typo(texte)}<`);
+}
