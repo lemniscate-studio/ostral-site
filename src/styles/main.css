@@ -23,5 +23,7 @@
 @import './blocks/demande.css' layer(blocks);
 @import './blocks/site-footer.css' layer(blocks);
 @import './blocks/projet-etude.css' layer(blocks);
+@import './blocks/page-legale.css' layer(blocks);
+@import './blocks/erreur.css' layer(blocks);
 @import './blocks/barre-demo.css' layer(blocks);
 @import './exceptions.css' layer(exceptions);

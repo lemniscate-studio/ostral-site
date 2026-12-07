@@ -1,5 +1,5 @@
 import { defineCollection } from 'astro:content';
-import { file } from 'astro/loaders';
+import { file, glob } from 'astro/loaders';
 import { z } from 'astro/zod';
 import { typoProfonde } from './lib/typo';
 
@@ -174,9 +174,37 @@ const page = defineCollection({
         fermerIcone: t(24),
         retour: t(40),
       }),
+      erreur: z.object({
+        titrePage: t(30),
+        demoCourt: t(10),
+        symbole: t(60),
+        surtitre: t(20),
+        titre: t(45),
+        texte: t(160),
+        chemin: t(20),
+        retour: t(24),
+        demo: t(28),
+        ailleurs: t(30),
+        liens: z.array(z.object({ titre: t(24), texte: t(70), href: t(30) })).length(4),
+        projetEtude: t(30),
+      }),
     })
     // Espaces insécables de la typographie française, appliqués à toute la copie (src/lib/typo.ts).
     .transform(typoProfonde),
 });
 
-export const collections = { page };
+// Pages légales (§3) : texte en Markdown, typographie du corps appliquée au rendu (typoHtml).
+const legal = defineCollection({
+  loader: glob({ pattern: '*.md', base: 'src/content/legal' }),
+  schema: z
+    .object({
+      titre: t(60),
+      description: t(155),
+      avertissement: t(300).optional(),
+      miseAJour: z.date(),
+    })
+    // typoProfonde ne traverse pas les Date : la date reste hors de la transformation.
+    .transform(({ miseAJour, ...textes }) => ({ ...typoProfonde(textes), miseAJour })),
+});
+
+export const collections = { page, legal };

@@ -1,0 +1,80 @@
+/* Pages légales : une colonne de texte. */
+.page-legale {
+  --flow-space: var(--space-l-xl);
+
+  max-inline-size: 44rem;
+  padding-block: var(--space-xl-2xl) var(--space-section);
+}
+
+.page-legale__retour {
+  display: inline-flex;
+  gap: var(--space-2xs);
+  align-items: center;
+  padding-block: var(--space-2xs);
+  font-size: var(--text-petit);
+  font-weight: var(--font-weight-semibold);
+}
+
+.page-legale__fleche {
+  --icone: 16px;
+
+  scale: -1 1;
+}
+
+.page-legale__entete {
+  --flow-space: var(--space-xs);
+}
+
+.page-legale__titre {
+  font-size: var(--step-3);
+  line-height: var(--leading-titre);
+  letter-spacing: var(--tracking-titre);
+}
+
+.page-legale__corps {
+  --flow-space: var(--space-s);
+
+  color: var(--color-texte-appui);
+}
+
+.page-legale__corps h2 {
+  --flow-space: var(--space-l);
+
+  color: var(--color-texte);
+  font-size: var(--step-1);
+  line-height: var(--leading-carte);
+  letter-spacing: var(--tracking-carte);
+}
+
+.page-legale__corps ul {
+  padding-inline-start: var(--space-m);
+  list-style: disc;
+}
+
+.page-legale__corps li + li {
+  margin-block-start: var(--space-2xs);
+}
+
+.page-legale__corps strong,
+.page-legale__corps code {
+  color: var(--color-texte);
+}
+
+.page-legale__avertissement {
+  display: flex;
+  gap: var(--space-xs);
+  align-items: flex-start;
+  padding: var(--space-s) var(--space-m);
+  background-color: var(--color-surface);
+  border: 1px solid var(--color-filet);
+  border-radius: var(--radius-md);
+  color: var(--color-texte-appui);
+}
+
+.page-legale__avertissement .icone {
+  --icone: 20px;
+
+  flex: none;
+  margin-block-start: var(--space-3xs);
+  color: var(--color-texte-doux);
+}

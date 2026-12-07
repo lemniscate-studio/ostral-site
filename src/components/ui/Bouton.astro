@@ -1,9 +1,9 @@
 ---
-// Lien si href, bouton sinon. Variantes : vert (sur panneau), principal, contour.
+// Lien si href, bouton sinon. Variantes : vert, clair et contour (sur panneau), principal.
 import type { HTMLAttributes } from 'astro/types';
 
 type Props = (HTMLAttributes<'a'> & HTMLAttributes<'button'>) & {
-  variante?: 'vert' | 'principal' | 'contour';
+  variante?: 'vert' | 'clair' | 'principal' | 'contour';
   large?: boolean;
 };
 const { variante = 'vert', large = false, href, class: classe, ...attrs } = Astro.props;

@@ -98,6 +98,7 @@
 
   /* — Panneaux sombres (hero, démo, déploiement, formulaire, pied) : identiques dans les deux thèmes — */
   --color-panneau-texte: var(--color-papier);
+  --color-panneau-appui: #d3d8de; /* texte courant sur panneau */
   --color-panneau-doux: var(--color-gris);
   --color-panneau-bordure: var(--color-ardoise);
   --color-panneau-filet: var(--color-encre-3);
