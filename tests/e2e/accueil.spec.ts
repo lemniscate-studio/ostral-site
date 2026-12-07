@@ -21,6 +21,10 @@ test('la démo se joue de bout en bout au clavier', async ({ page }) => {
   await expect(lot).toBeFocused();
   await demo.locator('.demo__suite').click();
   await expect(demo).toHaveAttribute('data-stage', 'dossier');
+  // Chaque nouvel écran ramène le haut de la démo à l'écran.
+  await expect
+    .poll(() => demo.evaluate((el) => Math.round(el.getBoundingClientRect().top)))
+    .toBeGreaterThanOrEqual(0);
   // « Terminer » n'apparaît qu'une fois le dossier copié (ou la copie refusée par le navigateur).
   await demo.locator('[data-action-copier]').click();
   await demo.locator('[data-action="terminer"]').click();
@@ -53,4 +57,13 @@ test('« Se connecter » ouvre la modale, et sa page existe sans JS', async ({ p
   await expect(page.locator('#projet-etude')).toHaveAttribute('data-contexte', 'lien');
   const reponse = await page.request.get('/projet-etude/');
   expect(reponse.ok()).toBe(true);
+});
+
+test('téléphone : la barre « Démo » n’apparaît qu’une fois le hero passé', async ({ page }) => {
+  test.skip((page.viewportSize()?.width ?? 0) >= 768, 'barre réservée au téléphone');
+  await page.goto('/');
+  const barre = page.locator('.barre-demo');
+  await expect(barre).toBeHidden();
+  await page.locator('#comment').scrollIntoViewIfNeeded();
+  await expect(barre).toBeVisible();
 });

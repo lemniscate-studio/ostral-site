@@ -129,9 +129,24 @@
   font-size: var(--step-0);
 }
 
+.ecran__recherche .icone {
+  flex: none;
+}
+
 .ecran__recherche .icone,
 .ecran__recherche span {
   color: var(--color-texte-doux);
+}
+
+.ecran__recherche strong {
+  white-space: nowrap;
+}
+
+.ecran__recherche span {
+  min-inline-size: 0;
+  overflow: hidden;
+  white-space: nowrap;
+  text-overflow: ellipsis;
 }
 
 /* Schéma : géométrie partagée avec les tracés calculés dans Hero.astro (220 / 40 / 16 px). */

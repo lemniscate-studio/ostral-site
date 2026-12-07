@@ -13,6 +13,8 @@ accueil:
     accueil: Ostral, accueil
     navigation: Sections
     menu: Menu
+    pause: Mettre les animations en pause
+    relancer: Relancer les animations
 
   nav:
     liens:
@@ -237,7 +239,6 @@ accueil:
 
   temoignage:
     photoAlt: "Emplacement photo : Hélène Garnier dans l'atelier de la Conserverie Arvelin (photo générée par IA)"
-    photoLegende: Photo d'atelier, en charlotte et blouse · générée par IA
     titre: « On savait en 20 minutes. Avant, il fallait la journée. »
     citation: En mars, notre fournisseur de sel nous a signalé un lot non conforme. En 20 minutes, on savait que quatre de nos lots étaient concernés et lesquels de nos neuf clients les avaient reçus. Avant, il m'aurait fallu la journée, et j'aurais tout rappelé par précaution.
     nom: Hélène Garnier

@@ -6,8 +6,27 @@ interface Props {
 }
 ---
 
-<div class="barre-demo">
+<!-- Masquée tant que le hero est à l'écran (il porte déjà le même appel) ; sans JS, toujours visible. -->
+<div class="barre-demo" data-cache>
   <Bouton href="#demo" variante="principal" class="barre-demo__bouton">
     {Astro.props.texte}
   </Bouton>
 </div>
+<noscript>
+  <style>
+    .barre-demo[data-cache] {
+      visibility: visible;
+      transform: none;
+    }
+  </style>
+</noscript>
+
+<script>
+  const barre = document.querySelector<HTMLElement>('.barre-demo');
+  const hero = document.querySelector('.hero');
+  if (barre && hero)
+    new IntersectionObserver(([e]) =>
+      barre.toggleAttribute('data-cache', e.isIntersecting),
+    ).observe(hero);
+  else barre?.removeAttribute('data-cache');
+</script>

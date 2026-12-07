@@ -11,9 +11,7 @@ const { temoignage: t } = Astro.props;
   <div class="wrapper">
     <figure class="temoignage__figure">
       <!-- ponytail: emplacement de la photo d'atelier (à produire, spec §9) ; <Picture> quand elle existe. -->
-      <div class="temoignage__photo" role="img" aria-label={t.photoAlt}>
-        <span class="petit">{t.photoLegende}</span>
-      </div>
+      <div class="temoignage__photo" role="img" aria-label={t.photoAlt}></div>
       <div>
         <blockquote>
           <p id="temoignage-titre" class="temoignage__titre">
@@ -31,10 +29,12 @@ const { temoignage: t } = Astro.props;
             <span class="color-doux">{t.fonction}</span>
           </span>
         </figcaption>
-        <ul role="list" class="temoignage__chiffres grid">
+        <ul role="list" class="temoignage__chiffres grid" data-reveal>
           {t.chiffres.map((c) => (
             <li>
-              <p class="temoignage__chiffre">{c.chiffre}</p>
+              <p class="temoignage__chiffre" data-brassage>
+                {c.chiffre}
+              </p>
               <p class="petit color-doux">{c.texte}</p>
             </li>
           ))}

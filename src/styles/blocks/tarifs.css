@@ -1,6 +1,4 @@
 .tarifs__carte {
-  --filets-min: 17rem;
-
   margin-block-start: var(--space-xl);
   overflow: hidden;
   border: 1px solid var(--color-filet);

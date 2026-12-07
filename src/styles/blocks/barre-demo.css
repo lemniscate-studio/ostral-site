@@ -15,7 +15,20 @@
     border-block-start: 1px solid var(--color-filet);
   }
 
+  .barre-demo[data-cache] {
+    visibility: hidden;
+    transform: translateY(100%);
+  }
+
   .barre-demo__bouton {
     inline-size: 100%;
+  }
+}
+
+@media (width < 48em) and (prefers-reduced-motion: no-preference) {
+  .barre-demo {
+    transition:
+      transform 0.25s var(--ease-sortie),
+      visibility 0.25s;
   }
 }

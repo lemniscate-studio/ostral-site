@@ -62,7 +62,16 @@ class OstralDemo extends HTMLElement {
     const titre = this.querySelector<HTMLElement>(`[data-ecran="${stage}"] [tabindex="-1"]`);
     const annonce = this.querySelector<HTMLElement>('[data-annonce]');
     if (annonce && titre) annonce.textContent = titre.textContent;
-    if (focus) requestAnimationFrame(() => titre?.focus({ preventScroll: true }));
+    if (focus)
+      requestAnimationFrame(() => {
+        titre?.focus({ preventScroll: true });
+        // Nouvel écran : si le haut de la démo est sorti de l'écran (écran précédent plus long), on y remonte.
+        if (this.getBoundingClientRect().top < 0)
+          this.scrollIntoView({
+            block: 'start',
+            behavior: mouvementReduit.matches ? 'auto' : 'smooth',
+          });
+      });
 
     if (stage === 'recherche')
       this.#minuterie = window.setTimeout(() => this.#agir('trouve'), DUREE_RECHERCHE);

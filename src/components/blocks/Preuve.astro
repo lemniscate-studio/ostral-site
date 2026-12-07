@@ -13,15 +13,17 @@ const { preuve } = Astro.props;
       {preuve.etiquette}
     </h2>
     <!-- Mots-symboles fictifs, en texte réel (spec §8.1) -->
-    <ul role="list" class="preuve__logos">
+    <ul role="list" class="preuve__logos" data-reveal>
       {preuve.logos.map((l) => (
         <li>{l}</li>
       ))}
     </ul>
-    <ul role="list" class="preuve__chiffres filets">
+    <ul role="list" class="preuve__chiffres filets" data-reveal>
       {preuve.chiffres.map((c) => (
         <li>
-          <p class="preuve__chiffre">{c.chiffre}</p>
+          <p class="preuve__chiffre" data-brassage>
+            {c.chiffre}
+          </p>
           <p class="color-doux">{c.texte}</p>
         </li>
       ))}

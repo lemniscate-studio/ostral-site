@@ -6,11 +6,8 @@
 }
 
 .temoignage__photo {
-  display: flex;
-  align-items: flex-end;
   aspect-ratio: 4 / 5;
   max-block-size: 560px;
-  padding: var(--space-m);
   background-color: var(--color-filet);
   background-image: repeating-linear-gradient(
     135deg,
@@ -18,14 +15,6 @@
     var(--color-surface) 14px 15px
   );
   border-radius: var(--radius-lg);
-}
-
-.temoignage__photo span {
-  padding-block: var(--space-3xs);
-  padding-inline: var(--space-xs);
-  background-color: var(--color-surface);
-  color: var(--color-texte-doux);
-  border-radius: var(--radius-sm);
 }
 
 .temoignage__titre {

@@ -1,5 +1,5 @@
 .probleme {
-  padding-block-end: var(--space-2xl-3xl);
+  padding-block-end: var(--space-section);
 }
 
 .probleme__tete {
@@ -25,10 +25,6 @@
 
 .probleme__scenario {
   margin-block-start: var(--space-s);
-}
-
-.probleme__faits {
-  --filets-min: 16rem;
 }
 
 .probleme__faits li {
@@ -69,10 +65,12 @@
   .probleme__tete {
     grid-template-columns: minmax(0, 1fr);
   }
+}
 
+@media (width < 56em) {
   .probleme__faits li,
   .probleme__faits li + li {
-    padding-block: var(--space-l) 0;
+    padding-block: var(--space-l);
     padding-inline: 0;
   }
 }

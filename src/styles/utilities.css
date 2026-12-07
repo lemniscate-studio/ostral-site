@@ -54,7 +54,8 @@
   color: var(--color-accent-texte);
 }
 
-.chiffres {
+.chiffres,
+[data-brassage] {
   font-variant-numeric: tabular-nums;
 }
 

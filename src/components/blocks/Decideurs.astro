@@ -1,13 +1,15 @@
 ---
 import type { CollectionEntry } from 'astro:content';
+import BoutonPause from '../ui/BoutonPause.astro';
 import Icone from '../ui/Icone.astro';
 import LienModale from '../ui/LienModale.astro';
 import Symbole from '../ui/Symbole.astro';
 
 interface Props {
   decideurs: CollectionEntry<'page'>['data']['decideurs'];
+  general: CollectionEntry<'page'>['data']['general'];
 }
-const { decideurs: d } = Astro.props;
+const { decideurs: d, general } = Astro.props;
 const q = d.qualite.illustration;
 const dir = d.direction.illustration;
 const it = d.informatique.illustration;
@@ -15,10 +17,13 @@ const it = d.informatique.illustration;
 const rappeles = new Set(['1-2', '1-3', '1-6', '2-4']);
 ---
 
-<section class="decideurs" aria-labelledby="decideurs-titre">
+<section class="decideurs" aria-labelledby="decideurs-titre" data-boucle>
   <div class="wrapper">
-    <h2 id="decideurs-titre">{d.titre}</h2>
-    <div class="decideurs__cartes grid">
+    <div class="decideurs__tete">
+      <h2 id="decideurs-titre">{d.titre}</h2>
+      <BoutonPause pause={general.pause} relancer={general.relancer} />
+    </div>
+    <div class="decideurs__cartes grid" data-reveal>
       <article class="carte">
         <div class="illustration" aria-hidden="true" data-anime>
           <div class="flottant illustration__test">

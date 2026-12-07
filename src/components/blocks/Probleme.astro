@@ -20,7 +20,7 @@ const { probleme: p } = Astro.props;
         <p class="probleme__scenario chapo color-appui">{p.scenario}</p>
       </div>
     </div>
-    <ol role="list" class="probleme__faits filets">
+    <ol role="list" class="probleme__faits filets" data-reveal>
       {p.faits.map((f) => (
         <li>
           <span class="probleme__icone">

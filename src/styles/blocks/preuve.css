@@ -77,8 +77,6 @@
 }
 
 .preuve__chiffres {
-  --filets-min: 15rem;
-
   margin-block-start: var(--space-2xl);
   border-block-start: 1px solid var(--color-filet);
 }
@@ -104,7 +102,7 @@
   margin-block-start: var(--space-2xs);
 }
 
-@media (width < 48em) {
+@media (width < 56em) {
   .preuve__chiffres li,
   .preuve__chiffres li + li {
     padding-block-end: var(--space-m);

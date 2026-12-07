@@ -1,5 +1,17 @@
 .decideurs {
-  padding-block-end: var(--space-2xl-3xl);
+  padding-block-end: var(--space-section);
+}
+
+.decideurs__tete {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-xs) var(--space-m);
+  align-items: end;
+  justify-content: space-between;
+}
+
+.decideurs__tete .bouton-pause {
+  color: var(--color-texte-doux);
 }
 
 .decideurs__cartes {
@@ -43,7 +55,7 @@
   gap: var(--space-xs);
   align-items: center;
   justify-content: center;
-  block-size: 236px;
+  block-size: 292px; /* contenu le plus haut (test de traçabilité) : 229 px + ~30 px de marge de part et d’autre */
   margin: var(--space-2xs);
   padding: var(--space-m);
   overflow: hidden;
@@ -257,13 +269,16 @@
   --gutter: var(--space-2xs);
 }
 
+/* Boucles (spec §7) : états finaux par défaut ; en mouvement, chaque illustration rejoue son cycle
+   tant qu'elle est à l'écran. Pause : bouton de la section (exceptions.css). */
 @media (prefers-reduced-motion: no-preference) {
+  /* Test de traçabilité, cycle de 8 s : la barre se remplit, les étapes se cochent, puis tout repart. */
   .is-visible .illustration__barre span {
-    animation: remplir 2.4s var(--ease-sortie) both;
+    animation: remplir 8s var(--ease-sortie) infinite both;
   }
 
   .is-visible :is(.illustration__test .pastille-ok, .illustration__pret) {
-    animation: apparaitre 0.4s var(--ease-sortie) both;
+    animation: apparaitre 8s var(--ease-sortie) infinite backwards;
   }
 
   .is-visible .illustration__test li:nth-child(1) .pastille-ok {
@@ -282,21 +297,23 @@
     animation-delay: 2.2s;
   }
 
+  /* Semaine de production, cycle de 6 s : tout rappeler, puis quatre lots seulement. */
   .is-visible .lot:not(.lot--rappele) {
-    animation: liberer 2.6s both;
+    animation: liberer 6s infinite both;
     animation-delay: calc(var(--i) * 20ms);
   }
 
   .is-visible .illustration__bascule strong:first-child {
-    animation: avant 2.6s both;
+    animation: avant 6s infinite both;
   }
 
   .is-visible .illustration__bascule strong:last-child {
-    animation: apres 2.6s both;
+    animation: apres 6s infinite both;
   }
 
+  /* Flux ERP → Ostral : trois pastilles en continu. */
   .is-visible .illustration__flux span {
-    animation: circuler 2.4s linear 2 backwards;
+    animation: circuler 2.4s linear infinite backwards;
   }
 
   .is-visible .illustration__flux span:nth-child(2) {
@@ -309,41 +326,82 @@
 }
 
 @keyframes remplir {
-  from {
+  0% {
     transform: scaleX(0);
+  }
+
+  30%,
+  85% {
+    opacity: 1;
+    transform: scaleX(1);
+  }
+
+  92%,
+  100% {
+    opacity: 0;
+    transform: scaleX(1);
   }
 }
 
+/* Avec les décalages (jusqu'à 2,2 s), chaque coche disparaît avant que la barre ne reparte. */
 @keyframes apparaitre {
-  from {
+  0% {
     opacity: 0;
     transform: scale(0.6);
+  }
+
+  5%,
+  58% {
+    opacity: 1;
+    transform: scale(1);
+  }
+
+  63%,
+  100% {
+    opacity: 0;
+    transform: scale(1);
   }
 }
 
 @keyframes liberer {
   0%,
-  50% {
+  40%,
+  98%,
+  100% {
     background-color: var(--color-inverse);
+  }
+
+  50%,
+  88% {
+    background-color: var(--color-filet);
   }
 }
 
 @keyframes avant {
   0%,
-  50% {
+  42%,
+  98%,
+  100% {
     opacity: 1;
   }
 
-  60%,
-  100% {
+  48%,
+  92% {
     opacity: 0;
   }
 }
 
 @keyframes apres {
   0%,
-  55% {
+  45%,
+  96%,
+  100% {
     opacity: 0;
+  }
+
+  51%,
+  90% {
+    opacity: 1;
   }
 }
 

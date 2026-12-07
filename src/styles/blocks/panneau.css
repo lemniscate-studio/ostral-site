@@ -12,6 +12,9 @@
 }
 
 .panneau {
+  /* À l'intérieur d'un panneau, la région garde des marges plus serrées que l'écart entre sections. */
+  --region-space: var(--space-2xl-3xl);
+
   background-color: var(--color-panneau);
   color: var(--color-panneau-texte);
   border-radius: var(--radius-lg);
@@ -49,16 +52,28 @@
   box-shadow: var(--ombre-flottante);
 }
 
-/* Colonnes séparées par des filets, en pile quand la place manque. */
+/* Colonnes séparées par des filets : toutes côte à côte, ou toutes en pile. Les filets sont des
+   bordures, pas un fond de grille : rien ne transparaît quand une case apparaît en fondu. */
 .filets {
   display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(min(var(--filets-min, 16rem), 100%), 1fr));
-  gap: var(--epaisseur-filet);
-  background-color: var(--color-filet);
+  grid-template-columns: minmax(0, 1fr);
 }
 
-.filets > * {
-  background-color: var(--color-fond);
+.filets > * + * {
+  border-block-start: var(--epaisseur-filet) solid var(--color-filet);
+}
+
+@media (width >= 56em) {
+  .filets {
+    grid-template-columns: none;
+    grid-auto-columns: minmax(0, 1fr);
+    grid-auto-flow: column;
+  }
+
+  .filets > * + * {
+    border-block-start: 0;
+    border-inline-start: var(--epaisseur-filet) solid var(--color-filet);
+  }
 }
 
 .pastille-ok {
@@ -171,5 +186,43 @@ main:focus {
   70%,
   100% {
     box-shadow: 0 0 0 7px rgb(29 187 40 / 0%);
+  }
+}
+
+/* Bouton pause des boucles : discret, mais visible et atteignable (44 px). */
+.bouton-pause {
+  display: inline-flex;
+  align-items: center;
+  min-block-size: 44px;
+  padding: 0;
+  background-color: transparent;
+  color: inherit;
+  border: 0;
+  font-size: var(--text-petit);
+  font-weight: var(--font-weight-medium);
+  cursor: pointer;
+}
+
+.bouton-pause[hidden] {
+  display: none;
+}
+
+.bouton-pause > span {
+  display: inline-flex;
+  gap: var(--space-2xs);
+  align-items: center;
+}
+
+.bouton-pause .icone {
+  --icone: 18px;
+}
+
+.bouton-pause:hover > span {
+  text-decoration: underline;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .bouton-pause {
+    display: none;
   }
 }

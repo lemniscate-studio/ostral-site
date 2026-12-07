@@ -40,17 +40,24 @@
   text-decoration: none;
 }
 
-.site-header a:not(.bouton):hover {
-  text-decoration: underline;
+/* Liens texte : doux au repos, plein au survol et au focus, sans soulignement. Le logo reste plein. */
+.site-header a:not(.bouton, .site-header__logo) {
+  color: var(--color-panneau-doux);
+}
+
+.site-header a:not(.bouton, .site-header__logo):is(:hover, :focus-visible) {
+  color: var(--color-panneau-texte);
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .site-header a:not(.bouton, .site-header__logo) {
+    transition: color 0.15s;
+  }
 }
 
 .site-header .site-header__logo {
   display: inline-flex;
   align-items: center;
-}
-
-.site-header__logo:hover {
-  text-decoration: none;
 }
 
 .site-header__logo .logo {

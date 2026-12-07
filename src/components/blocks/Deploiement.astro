@@ -1,13 +1,15 @@
 ---
 import type { CollectionEntry } from 'astro:content';
+import BoutonPause from '../ui/BoutonPause.astro';
 import Icone from '../ui/Icone.astro';
 import LienModale from '../ui/LienModale.astro';
 import Symbole from '../ui/Symbole.astro';
 
 interface Props {
   deploiement: CollectionEntry<'page'>['data']['deploiement'];
+  general: CollectionEntry<'page'>['data']['general'];
 }
-const { deploiement: d } = Astro.props;
+const { deploiement: d, general } = Astro.props;
 const s = d.integrations.schema;
 ---
 
@@ -19,7 +21,10 @@ const s = d.integrations.schema;
       </h2>
       <ol role="list" class="frise" data-anime>
         {d.semaines.map((s, i) => (
-          <li class:list={['frise__semaine', i === d.semaines.length - 1 && 'frise__semaine--fin']}>
+          <li
+            class:list={['frise__semaine', i === d.semaines.length - 1 && 'frise__semaine--fin']}
+            style={`--i: ${i}`}
+          >
             <span class="frise__point" aria-hidden="true">
               {i === d.semaines.length - 1 && <Icone nom="coche" />}
             </span>
@@ -29,7 +34,7 @@ const s = d.integrations.schema;
         ))}
       </ol>
 
-      <div class="deploiement__cartes grid">
+      <div class="deploiement__cartes grid" data-reveal>
         <div class="carte-panneau">
           <h3 class="deploiement__securite">{d.securite.titre}</h3>
           <ul role="list" class="deploiement__points">
@@ -45,7 +50,7 @@ const s = d.integrations.schema;
           </p>
         </div>
 
-        <div class="carte-panneau deploiement__integrations">
+        <div class="carte-panneau deploiement__integrations" data-boucle>
           <h3>{d.integrations.titre}</h3>
           <p class="deploiement__doux">{d.integrations.texte}</p>
           <div class="schema-erp" aria-hidden="true" data-anime>
@@ -89,6 +94,7 @@ const s = d.integrations.schema;
               </span>
             </div>
           </div>
+          <BoutonPause pause={general.pause} relancer={general.relancer} />
         </div>
       </div>
     </div>

@@ -93,3 +93,29 @@ ostral-demo:not(:defined) .demo__details > div {
 .modale[data-contexte='lien'] [data-contexte='formulaire'] {
   display: none;
 }
+
+/* — Boucles : arrêtées hors écran ou sur demande (WCAG 2.2.2) ; le bouton affiche l'action possible. — */
+[data-boucle]:is([data-pause], [data-hors-ecran]) * {
+  animation-play-state: paused;
+}
+
+[data-boucle]:not([data-pause]) .bouton-pause [data-etat='pause'],
+[data-boucle][data-pause] .bouton-pause [data-etat='lecture'] {
+  display: none;
+}
+
+/* — Reveal au défilement : les enfants d'un [data-reveal] encore sous l'écran attendent, puis entrent
+   un par un (motion.ts pose data-reveal="attente", puis "vu", et --i sur chaque enfant). — */
+@media (prefers-reduced-motion: no-preference) {
+  [data-reveal] > * {
+    transition:
+      opacity 0.6s var(--ease-sortie),
+      translate 0.6s var(--ease-sortie);
+    transition-delay: calc(var(--i, 0) * 80ms);
+  }
+
+  [data-reveal='attente'] > * {
+    opacity: 0;
+    translate: 0 1.5rem;
+  }
+}

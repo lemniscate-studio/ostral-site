@@ -12,7 +12,7 @@ const { tarifs: t } = Astro.props;
 <section id="tarifs" class="tarifs region" aria-labelledby="tarifs-titre">
   <div class="wrapper">
     <h2 id="tarifs-titre">{t.titre}</h2>
-    <div class="tarifs__carte filets">
+    <div class="tarifs__carte filets" data-reveal>
       <div class="tarifs__prix">
         <p class="tarifs__doux">{t.aPartirDe}</p>
         <p class="tarifs__montant">
