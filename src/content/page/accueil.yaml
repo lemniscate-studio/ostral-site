@@ -299,7 +299,7 @@ accueil:
     securite:
       titre: Vos données restent les vôtres
       points:
-        - { icone: lieu, texte: 'Hébergement en France, séparé de ce site.' }
+        - { icone: lieu, texte: 'Hébergement sécurisé en France.' }
         - { icone: recommencer, texte: 'Sauvegarde chaque nuit, conservée 30 jours.' }
         - {
             icone: cadenas,
