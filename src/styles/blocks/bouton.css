@@ -46,7 +46,7 @@
 }
 
 .bouton--contour {
-  background-color: transparent;
+  background-color: var(--color-encre);
   color: var(--color-panneau-texte);
   border-color: var(--color-panneau-bordure);
 }
